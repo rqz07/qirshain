@@ -21,30 +21,31 @@
   --md-secondary: #5C5D72;
   --md-secondary-container: color-mix(in srgb, var(--pri) 11%, #F1F2F8);
   --md-on-secondary-container: #191A2C;
-  --md-surface: #F7F7FC;
+  --md-surface: #F5F6FA;
   --md-surface-container-lowest: #FFFFFF;
   --md-surface-container-low: #FFFFFF;
-  --md-surface-container: #EFEFF7;
-  --md-surface-container-high: #E7E7F1;
-  --md-surface-container-highest: #DFDFEB;
+  --md-surface-container: #ECEEF5;
+  --md-surface-container-high: #E4E6F0;
+  --md-surface-container-highest: #DCDFEA;
   --md-on-surface: #181924;
-  --md-on-surface-variant: #565768;
+  --md-on-surface-variant: #5E6073;
   --md-outline: #7A7B8E;
-  --md-outline-variant: #D5D6E3;
-  --md-error: #BA1A1A;
+  --md-outline-variant: #D8DAE6;
+  --md-error: #D32F2F;
   --md-error-container: #FFDAD6;
   --md-on-error-container: #410002;
-  --md-success: #0F7B4D;
+  --md-success: #0F8B56;
   --md-success-container: #D3F6E2;
   --md-on-success-container: #002112;
   --md-warn: #B25E09;
   --md-warn-container: #FFE8CC;
+  --md-tag-bg: #12B5CB;
   --md-inverse-surface: #2F3038;
   --md-inverse-on-surface: #F1F0F7;
   --md-inverse-primary: color-mix(in srgb, var(--pri) 55%, #FFFFFF);
-  --md-shadow-1: 0 1px 3px rgba(18,20,40,.05), 0 1px 2px rgba(18,20,40,.04);
-  --md-shadow-2: 0 4px 14px rgba(18,20,40,.08), 0 1px 3px rgba(18,20,40,.05);
-  --md-shadow-3: 0 6px 20px rgba(18,20,40,.14), 0 2px 6px rgba(18,20,40,.08);
+  --md-shadow-1: 0 2px 8px rgba(18,20,40,.05), 0 1px 2px rgba(18,20,40,.04);
+  --md-shadow-2: 0 6px 18px rgba(18,20,40,.09), 0 2px 5px rgba(18,20,40,.05);
+  --md-shadow-3: 0 8px 26px rgba(18,20,40,.16), 0 2px 8px rgba(18,20,40,.08);
   --bg: var(--md-surface);
   --card: var(--md-surface-container-lowest);
   --tx: var(--md-on-surface);
@@ -74,7 +75,7 @@
     --md-on-surface-variant: #B3B3C6;
     --md-outline: #8A8A9D;
     --md-outline-variant: #38394A;
-    --md-error: #FFB4AB;
+    --md-error: #FF8A80;
     --md-error-container: #93000A;
     --md-on-error-container: #FFDAD6;
     --md-success: #6EE7B7;
@@ -103,7 +104,7 @@
   --md-on-surface-variant: #B3B3C6;
   --md-outline: #8A8A9D;
   --md-outline-variant: #38394A;
-  --md-error: #FFB4AB;
+  --md-error: #FF8A80;
   --md-error-container: #93000A;
   --md-on-error-container: #FFDAD6;
   --md-success: #6EE7B7;
@@ -125,30 +126,17 @@ html, body {
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
-.ms {
-  width: 22px;
-  height: 22px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  vertical-align: middle;
-}
+.ms { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; vertical-align: middle; }
 .ms svg { width: 100%; height: 100%; display: block; }
 .ms.sm-ic { width: 18px; height: 18px; }
 .ms.lg-ic { width: 26px; height: 26px; }
-.sar {
-  display: inline-flex;
-  align-items: center;
-  vertical-align: -0.14em;
-  margin-inline-start: 3px;
-}
+.sar { display: inline-flex; align-items: center; vertical-align: -0.14em; margin-inline-start: 3px; }
 .sar svg { width: 0.92em; height: 0.92em; display: block; }
 
 #app {
   max-width: 600px;
   margin: 0 auto;
-  padding: 0 16px calc(108px + env(safe-area-inset-bottom, 0px));
+  padding: 0 16px calc(114px + env(safe-area-inset-bottom, 0px));
 }
 
 /* M3 Top App Bar */
@@ -160,7 +148,7 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 56px;
+  min-height: 54px;
   padding: 8px 4px;
   margin: 0 -4px 6px;
   background: color-mix(in srgb, var(--md-surface) 88%, transparent);
@@ -168,18 +156,10 @@ html, body {
   -webkit-backdrop-filter: blur(12px);
 }
 .topbar-title { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-.topbar h1 {
-  font-size: 24px;
-  font-weight: 800;
-  margin: 0;
-  letter-spacing: -0.2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+.topbar h1 { font-size: 22px; font-weight: 800; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
-h1 { font-size: 24px; margin: 4px 0 14px; font-weight: 800; }
+h1 { font-size: 22px; margin: 4px 0 14px; font-weight: 800; }
 h3 { margin: 16px 0 8px; font-size: 16px; font-weight: 700; }
 
 /* M3 Cards */
@@ -190,16 +170,7 @@ h3 { margin: 16px 0 8px; font-size: 16px; font-weight: 700; }
   margin-bottom: 12px;
   box-shadow: var(--md-shadow-1);
 }
-.card-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 10px;
-  color: var(--md-on-surface);
-}
+.card-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 800; margin-bottom: 10px; color: var(--md-on-surface); }
 
 /* Unified Hero Wallet Card */
 .hero {
@@ -210,26 +181,8 @@ h3 { margin: 16px 0 8px; font-size: 16px; font-weight: 700; }
   border-radius: 24px;
   margin-bottom: 12px;
 }
-.hero-tabs {
-  display: flex;
-  gap: 4px;
-  background: rgba(255,255,255,.14);
-  padding: 3px;
-  border-radius: 13px;
-  margin-bottom: 12px;
-}
-.hero-tabs button {
-  flex: 1;
-  border: 0;
-  background: transparent;
-  color: rgba(255,255,255,.82);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 6px 6px;
-  border-radius: 10px;
-  cursor: pointer;
-}
+.hero-tabs { display: flex; gap: 4px; background: rgba(255,255,255,.14); padding: 3px; border-radius: 13px; margin-bottom: 12px; }
+.hero-tabs button { flex: 1; border: 0; background: transparent; color: rgba(255,255,255,.82); font: inherit; font-size: 12px; font-weight: 700; padding: 6px; border-radius: 10px; cursor: pointer; }
 .hero-tabs button.on { background: rgba(255,255,255,.96); color: #15172E; }
 .hero small { opacity: .85; font-weight: 500; }
 .big { font-size: 32px; font-weight: 800; margin: 2px 0 10px; letter-spacing: -0.5px; }
@@ -238,14 +191,7 @@ h3 { margin: 16px 0 8px; font-size: 16px; font-weight: 700; }
 .hero b { display: block; font-size: 14px; margin-top: 2px; }
 
 /* Compact Horizontal Accounts Strip */
-.acc-strip {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 2px 2px 8px;
-  margin: 0 -2px 6px;
-  scrollbar-width: none;
-}
+.acc-strip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; margin: 0 -2px 8px; scrollbar-width: none; }
 .acc-strip::-webkit-scrollbar { display: none; }
 .acc-chip {
   flex: none;
@@ -255,7 +201,6 @@ h3 { margin: 16px 0 8px; font-size: 16px; font-weight: 700; }
   color: #fff;
   cursor: pointer;
   box-shadow: var(--md-shadow-1);
-  transition: transform .14s ease;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -263,66 +208,14 @@ h3 { margin: 16px 0 8px; font-size: 16px; font-weight: 700; }
 }
 .acc-chip:active { transform: scale(0.96); }
 .acc-chip-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 11px; opacity: .92; font-weight: 500; }
-.acc-chip b { font-size: 14px; font-weight: 800; letter-spacing: -0.2px; }
-.acc-chip.add-chip {
-  min-width: 78px;
-  background: var(--md-surface-container);
-  color: var(--md-primary);
-  border: 1.5px dashed var(--md-outline-variant);
-  box-shadow: none;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-/* Quick Actions Row */
-.qactions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
-.qa-btn {
-  border: 0;
-  background: var(--md-surface-container-low);
-  color: var(--md-on-surface);
-  border-radius: 16px;
-  padding: 10px 6px;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-  box-shadow: var(--md-shadow-1);
-}
-.qa-btn:active { transform: scale(0.95); }
-.qa-ic { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; }
+.acc-chip b { font-size: 14px; font-weight: 800; }
+.acc-chip.add-chip { min-width: 74px; background: var(--md-surface-container); color: var(--md-primary); border: 1.5px dashed var(--md-outline-variant); box-shadow: none; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700; }
 
 /* Alert Banner */
-.alert-pill {
-  background: var(--md-warn-container);
-  color: var(--md-on-surface);
-  border-radius: 16px;
-  padding: 10px 14px;
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
+.alert-pill { background: var(--md-warn-container); color: var(--md-on-surface); border-radius: 16px; padding: 10px 14px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
 
-/* List Items & Color-Coded Transaction Types */
-.day-hdr {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--mut);
-  padding: 10px 4px 4px;
-}
+/* List Items & Wallet-style Tag Pills */
+.day-hdr { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--mut); padding: 10px 4px 4px; }
 .item {
   display: flex;
   align-items: center;
@@ -332,41 +225,47 @@ h3 { margin: 16px 0 8px; font-size: 16px; font-weight: 700; }
   border-radius: 12px;
   cursor: pointer;
   transition: background .15s ease;
-  position: relative;
 }
 .item.tx-exp { border-inline-start: 3.5px solid var(--md-error); }
 .item.tx-inc { border-inline-start: 3.5px solid var(--md-success); }
 .item.tx-xf  { border-inline-start: 3.5px solid var(--md-primary); }
 .item:hover { background: color-mix(in srgb, var(--md-on-surface) 4%, transparent); }
-.item:active { background: color-mix(in srgb, var(--md-on-surface) 8%, transparent); }
 .item:last-child { border-bottom: 0; }
-.ic {
-  width: 40px;
-  height: 40px;
-  border-radius: 13px;
-  background: var(--md-surface-container-high);
-  color: var(--md-on-surface);
-  display: grid;
-  place-items: center;
-  font-size: 19px;
-  flex: none;
-}
+.ic { width: 40px; height: 40px; border-radius: 13px; background: var(--md-surface-container-high); color: var(--md-on-surface); display: grid; place-items: center; font-size: 19px; flex: none; }
 .grow { flex: 1; min-width: 0; }
 .grow b { font-weight: 700; display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .grow small { color: var(--md-on-surface-variant); display: block; font-size: 11.5px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .e { color: var(--md-error); font-weight: 700; }
 .i { color: var(--md-success); font-weight: 700; }
 .x-amt { color: var(--md-primary); font-weight: 700; }
+.tag-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.tag-pill {
+  display: inline-block;
+  background: var(--md-tag-bg);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
 
-/* M3 Navigation Bar */
+/* Floating Pill Navigation Bar (Wallet-inspired) */
 nav {
   position: fixed;
-  inset: auto 0 0 0;
-  background: var(--md-surface-container);
-  border-top: 1px solid color-mix(in srgb, var(--md-outline-variant) 45%, transparent);
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  inset-inline: 12px;
+  max-width: 576px;
+  margin: 0 auto;
+  background: color-mix(in srgb, var(--md-surface-container-low) 92%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent);
+  border-radius: 28px;
+  box-shadow: var(--md-shadow-3);
   display: flex;
   justify-content: space-around;
-  padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+  padding: 6px 6px;
   z-index: 10;
 }
 nav button {
@@ -374,31 +273,31 @@ nav button {
   border: 0;
   color: var(--md-on-surface-variant);
   font: inherit;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 11px;
+  font-weight: 600;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 2px 6px;
-  min-width: 60px;
+  gap: 2px;
+  padding: 4px 8px;
+  min-width: 54px;
+  border-radius: 20px;
   cursor: pointer;
+  transition: background .2s ease, color .2s ease;
 }
-nav button .nav-pill { width: 58px; height: 32px; border-radius: 16px; display: grid; place-items: center; transition: background .2s ease, transform .15s ease; }
-nav button:active .nav-pill { transform: scale(0.94); }
-nav button.on { color: var(--md-on-surface); font-weight: 700; }
-nav button.on .nav-pill { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+nav button .nav-pill { width: 44px; height: 26px; border-radius: 13px; display: grid; place-items: center; }
+nav button.on { background: var(--md-primary-container); color: var(--md-on-primary-container); font-weight: 800; }
 
-/* M3 FAB */
+/* M3 FAB above floating nav */
 .fab {
   position: fixed;
   bottom: calc(86px + env(safe-area-inset-bottom, 0px));
   inset-inline-end: 18px;
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: var(--md-primary-container);
-  color: var(--md-on-primary-container);
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
   border: 0;
   display: grid;
   place-items: center;
@@ -409,53 +308,16 @@ nav button.on .nav-pill { background: var(--md-primary-container); color: var(--
 .fab:active { transform: scale(0.92); }
 
 /* M3 Buttons */
-.btn, .ghost {
-  font: inherit;
-  font-weight: 700;
-  font-size: 14px;
-  border: 0;
-  border-radius: 20px;
-  padding: 12px 18px;
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  cursor: pointer;
-}
+.btn, .ghost { font: inherit; font-weight: 700; font-size: 14px; border: 0; border-radius: 20px; padding: 12px 18px; flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
 .btn { background: var(--md-primary); color: var(--md-on-primary); }
 .ghost { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
-.sm {
-  font: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  border: 1px solid var(--md-outline-variant);
-  background: var(--md-surface-container-lowest);
-  color: var(--md-on-surface);
-  border-radius: 14px;
-  padding: 6px 11px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-}
+.sm { font: inherit; font-size: 12px; font-weight: 700; border: 1px solid var(--md-outline-variant); background: var(--md-surface-container-lowest); color: var(--md-on-surface); border-radius: 14px; padding: 6px 11px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 .sm.on { background: var(--md-primary); color: var(--md-on-primary); border-color: transparent; }
 .tonal-btn { border: 0; background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 .icon-btn { width: 38px; height: 38px; border-radius: 19px; border: 0; background: var(--md-surface-container); color: var(--md-on-surface); display: grid; place-items: center; cursor: pointer; }
 
 /* M3 Inputs */
-input, select {
-  width: 100%;
-  font: inherit;
-  font-size: 15px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  border: 1px solid var(--md-outline-variant);
-  background: var(--md-surface-container-lowest);
-  color: var(--md-on-surface);
-  margin-bottom: 10px;
-  outline: none;
-}
+input, select { width: 100%; font: inherit; font-size: 15px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--md-outline-variant); background: var(--md-surface-container-lowest); color: var(--md-on-surface); margin-bottom: 10px; outline: none; }
 input:focus, select:focus { border-color: var(--md-primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-primary) 22%, transparent); }
 label { display: block; font-size: 12px; font-weight: 700; color: var(--md-on-surface-variant); margin: 4px 2px 5px; }
 .row { display: flex; gap: 8px; margin-top: 8px; }
@@ -463,18 +325,7 @@ label { display: block; font-size: 12px; font-weight: 700; color: var(--md-on-su
 /* M3 Modal Bottom Sheet */
 #M { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.48); backdrop-filter: blur(2px); z-index: 25; align-items: flex-end; }
 #M.show { display: flex; animation: fadeIn .18s ease; }
-.sheet {
-  background: var(--md-surface-container-low);
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-  border-radius: 28px 28px 0 0;
-  padding: 10px 18px calc(22px + env(safe-area-inset-bottom, 0px));
-  max-height: 90vh;
-  overflow: auto;
-  box-shadow: var(--md-shadow-3);
-  animation: slideUp .22s cubic-bezier(.2,0,0,1);
-}
+.sheet { background: var(--md-surface-container-low); width: 100%; max-width: 600px; margin: 0 auto; border-radius: 28px 28px 0 0; padding: 10px 18px calc(22px + env(safe-area-inset-bottom, 0px)); max-height: 90vh; overflow: auto; box-shadow: var(--md-shadow-3); animation: slideUp .22s cubic-bezier(.2,0,0,1); }
 .sheet-handle { width: 36px; height: 4px; border-radius: 4px; background: var(--md-outline-variant); margin: 2px auto 14px; }
 .sheet h3 { margin-top: 0; font-size: 19px; }
 @keyframes slideUp { from { transform: translateY(36px); opacity: .7; } to { transform: translateY(0); opacity: 1; } }
@@ -482,37 +333,11 @@ label { display: block; font-size: 12px; font-weight: 700; color: var(--md-on-su
 
 /* Quick Category Grid & Math Bar */
 .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
-.cat-tile {
-  border: 1.5px solid transparent;
-  background: var(--md-surface-container);
-  color: var(--md-on-surface);
-  border-radius: 16px;
-  padding: 8px 4px;
-  font: inherit;
-  font-size: 11px;
-  font-weight: 700;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  text-align: center;
-}
+.cat-tile { border: 1.5px solid transparent; background: var(--md-surface-container); color: var(--md-on-surface); border-radius: 16px; padding: 8px 4px; font: inherit; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; text-align: center; }
 .cat-tile.on { background: var(--md-primary-container); color: var(--md-on-primary-container); border-color: var(--md-primary); }
 .cat-tile .ic { width: 34px; height: 34px; font-size: 17px; }
 .math-bar { display: flex; gap: 6px; margin: -4px 0 10px; }
-.math-bar button {
-  flex: 1;
-  border: 0;
-  background: var(--md-surface-container-high);
-  color: var(--md-on-surface);
-  border-radius: 10px;
-  padding: 7px 4px;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-}
+.math-bar button { flex: 1; border: 0; background: var(--md-surface-container-high); color: var(--md-on-surface); border-radius: 10px; padding: 7px 4px; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 .math-bar button.eq { background: var(--md-primary-container); color: var(--md-on-primary-container); }
 
 /* Charts & Progress */
@@ -524,25 +349,11 @@ label { display: block; font-size: 12px; font-weight: 700; color: var(--md-on-su
 
 /* M3 Segmented Buttons & Filter Chips */
 .seg { display: flex; border: 1px solid var(--md-outline); border-radius: 20px; padding: 2px; margin-bottom: 12px; background: var(--md-surface-container-lowest); }
-.seg button { flex: 1; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 500; padding: 8px; border-radius: 18px; color: var(--md-on-surface-variant); cursor: pointer; }
-.seg .on { background: var(--md-secondary-container); color: var(--md-on-secondary-container); font-weight: 700; }
+.seg button { flex: 1; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 600; padding: 8px 4px; border-radius: 18px; color: var(--md-on-surface-variant); cursor: pointer; }
+.seg .on { background: var(--md-secondary-container); color: var(--md-on-secondary-container); font-weight: 800; }
 .chips { display: flex; gap: 7px; overflow-x: auto; padding: 2px 0 8px; margin-bottom: 4px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
-.chips button {
-  flex: none;
-  border: 1px solid var(--md-outline-variant);
-  background: var(--md-surface-container-lowest);
-  color: var(--md-on-surface-variant);
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  border-radius: 10px;
-  padding: 6px 11px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-}
+.chips button { flex: none; border: 1px solid var(--md-outline-variant); background: var(--md-surface-container-lowest); color: var(--md-on-surface-variant); font: inherit; font-size: 12.5px; font-weight: 600; border-radius: 10px; padding: 6px 11px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
 .chips .on { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border-color: transparent; font-weight: 700; }
 
 /* Settings Menu */
@@ -552,25 +363,7 @@ label { display: block; font-size: 12px; font-weight: 700; color: var(--md-on-su
 .menu-l .ms { color: var(--md-primary); }
 
 /* M3 Snackbar */
-.toast {
-  position: fixed;
-  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
-  inset-inline: 16px;
-  max-width: 568px;
-  margin: 0 auto;
-  background: var(--md-inverse-surface);
-  color: var(--md-inverse-on-surface);
-  padding: 12px 16px;
-  border-radius: 14px;
-  box-shadow: var(--md-shadow-3);
-  z-index: 40;
-  font-size: 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  animation: slideUp .18s ease;
-}
+.toast { position: fixed; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); inset-inline: 16px; max-width: 568px; margin: 0 auto; background: var(--md-inverse-surface); color: var(--md-inverse-on-surface); padding: 12px 16px; border-radius: 14px; box-shadow: var(--md-shadow-3); z-index: 40; font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; animation: slideUp .18s ease; }
 .toast .sm { background: transparent; border: 0; color: var(--md-inverse-primary); font-weight: 800; padding: 4px 8px; }
 .empty { color: var(--md-on-surface-variant); text-align: center; padding: 20px 8px; font-size: 14px; }
 
@@ -614,6 +407,10 @@ label { display: block; font-size: 12px; font-weight: 700; color: var(--md-on-su
 .q-chips button { border: 0; background: var(--md-secondary-container); color: var(--md-on-secondary-container); border-radius: 10px; padding: 5px 10px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
 .onb-card { background: var(--md-primary-container); color: var(--md-on-primary-container); border-radius: 24px; padding: 18px; margin-bottom: 14px; }
 .onb-card p { margin: 6px 0 12px; font-size: 14px; opacity: .9; line-height: 1.6; }
+.car-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+.car-kpi { background: var(--md-surface-container); border-radius: 16px; padding: 12px; }
+.car-kpi small { color: var(--mut); font-size: 11.5px; display: block; }
+.car-kpi b { font-size: 18px; font-weight: 800; display: block; margin-top: 3px; }
 </style>
 </head>
 <body>
@@ -660,6 +457,8 @@ const ICONS={
   person_add:'M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
   groups:'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z',
   shuffle:'M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z',
+  directions_car:'M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z',
+  local_gas_station:'M19.77 7.23l.01-.01-3.72-3.72L15 4.56l2.11 2.11c-.94.36-1.61 1.26-1.61 2.33 0 1.38 1.12 2.5 2.5 2.5.36 0 .69-.08 1-.21v7.21c0 .55-.45 1-1 1s-1-.45-1-1V14c0-1.1-.9-2-2-2h-1V5c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v16h10v-7.5h1.5v5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V9c0-.69-.28-1.32-.73-1.77zM12 10H6V5h6v5z',
   category:'M12 2l-5.5 9h11L12 2zm5.5 11c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zM3 21.5h8v-8H3v8z',
   palette:'M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z',
   dashboard_customize:'M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm15 0h-2v3h-3v2h3v3h2v-3h3v-2h-3z',
@@ -687,15 +486,14 @@ const ico=(n,arg1,arg2)=>{
   const d=ICONS[n]||ICONS.home;
   return '<span class="ms'+(c?' '+c:'')+'"><svg viewBox="0 0 24 24" fill="currentColor"><path d="'+d+'"/></svg></span>';
 };
-/* Official Saudi Riyal Symbol SVG */
 const riyalSVG=()=>'<span class="sar"><svg viewBox="0 0 1124.14 1256.39" fill="currentColor" aria-label="ر.س"><path d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/></svg></span>';
 
-const T={ar:{sentF:'المرسلة',rcvF:'المستلمة',srchRec:'البحث في السجلات...',overdue:'متأخر',dueSoon:'تستحق قريباً',dDate:'تاريخ الاستحقاق (اختياري)',dLent:'يستحق لك',dOwe:'عليك',legPays:'دفعات أخرى',lessPaid:'المبلغ أقل من المسدد حتى الآن',logHint:'اضغط على أي حركة لتعديلها أو حذفها',stmt:'كشف حساب',csv:'تصدير المعاملات CSV (Excel)',csvDone:'تم تجهيز الملف',saveFail:'تعذّر حفظ البيانات (مساحة المتصفح ممتلئة). صدّر نسخة احتياطية الآن',undo:'تراجع',deleted:'تم الحذف',receipt:'صورة الفاتورة',attach:'إرفاق صورة',viewImg:'عرض الصورة',tags:'الوسوم (افصل بمسافة)',tagAll:'كل الوسوم',hc_fc:'توقع المصروف',fcSoFar:'المصروف حتى الآن',fcAvg:'معدل الصرف اليومي (بدون الالتزامات)',fcProj:'توقع المصروف نهاية الشهر',fcDue:'التزامات متبقية هذا الشهر',fcLeft:'المتوقع بعد المصروف من دخل الشهر',fcWarn:'بهذا المعدل ستتجاوز دخل هذا الشهر',curBal:'الرصيد الحالي',balFor:'عرض بطاقة الرصيد لـ',t_stats:'إحصائيات',t_chart:'مخطط',t_trend:'اتجاه',t_cats:'فئات',t_cal:'تقويم',startBal:'الرصيد في بداية الشهر',remain:'المتبقي من الرصيد',mSpend:'الإنفاق الشهري',todayExp:'مصروف اليوم',dailyAvg:'المعدل اليومي',txns:'المعاملات',init:'الرصيد الافتتاحي',ccUsed:'المستخدم من حد البطاقة',ccOver:'تنبيه: تجاوزت حد البطاقة',ccOverCash:'تنبيه: تجاوزت سقف السحب النقدي',inflow:'أموال واردة',outflow:'أموال صادرة',active:'نشط',people:'الأشخاص',me:'أنا',meI:'أ',ccPur2:'المشتريات للسداد بدون فوائد',ccDrawn2:'المسحوب نقداً هذا الشهر',ccLeft2:'المتبقي من سقف السحب الشهري',ccCapNow:'السقف الحالي',ccNext:'سقف السحب للشهر القادم بعد التخفيض',ccLimit:'حد البطاقة (للعرض فقط)',ccAvail:'المتاح من حد البطاقة',ccCashOwed:'السحب النقدي غير المسدد',ccPay:'سداد',ccDraw:'سحب نقدي',negBal:'تنبيه: رصيد الحساب سالب',f_monthly:'شهري',f_quarterly:'ربع سنوي',f_yearly:'سنوي',f_custom:'بتاريخ محدد',cdLbl:'تاريخ الاستحقاق (للمخصص بتاريخ)',ccDrawn:'المسحوب هذا الشهر',ccLeft:'المتبقي من سقف الشهر',ccCap:'السقف المستهدف بعد التخفيض',ccBase:'السقف الأساسي',routeTo:'توجيه المبلغ المستلم إلى',noRoute:'بدون توجيه',settleCC:'سداد بطاقة',fromDebt:'مستحقات مستردة',gDue:'الموعد المستهدف (اختياري)',gHold:'مكان المبلغ المدخَّر',gHold1:'داخل حساباتي المتاحة (يُخصم من المتاح)',gHold0:'في حساب منفصل (لا يُخصم)',perMonth:'شهرياً',sfBal:'أرصدة الحسابات المحسوبة',sfDue:'التزامات مستحقة هذا الشهر',sfProv:'مخصصات دورية (التزامات سنوية)',sfGoal:'محجوز للأهداف',dueToday:'يستحق اليوم',dueIn:'يستحق بعد',dayWord:'يوم',period:'الفترة',weekly2:'أسبوعي',quick:'إدخال سريع',k_credit:'بطاقة ائتمان',cash:'سحب نقدي',ccPur:'مشتريات للسداد (بدون فوائد)',ccCash:'سحب نقدي متبقٍ',ccPurHint:'سدّد المشتريات كاملة قبل الاستحقاق',ccCashM:'السحب النقدي هذا الشهر / السقف',ccStart:'سقف السحب النقدي الشهري الحالي',ccStep:'التخفيض الشهري للسقف',hc_cc:'بطاقة الائتمان',hc_lent:'المستحق لي',lentNote:'لا يُحسب ضمن المتاح للصرف',msum:'ملخص الشهر',mClose:'إغلاق الشهر وحفظ الملخص',mPast:'الملخصات المحفوظة',mSaved:'تم حفظ ملخص الشهر',mNet:'الصافي',safe:'المتاح للصرف',safeCalc:'الأرصدة − الالتزامات المستحقة',perDay:'تقدر تصرف يومياً',daysLeft:'يوم متبقٍ',nw:'صافي الثروة',nwAcc:'أرصدة الحسابات',nwLent:'لي عند الغير',nwOwe:'ديون عليّ',nwInst:'أقساط متبقية',xf:'تحويل',xfFrom:'من حساب',xfTo:'إلى حساب',xfSame:'اختر حسابين مختلفين',safeAcc:'يُحتسب في «المتاح للصرف»',yes:'نعم',no:'لا',hc_safe:'المتاح للصرف',hc_nw:'صافي الثروة',pBud:'الميزانيات',addBud:'إضافة ميزانية',bAcc:'الحساب المرتبط',allAcc:'كل الحسابات',bCats:'الفئات المشمولة',pick:'اختر القسم',generalIn:'عام (بدون فرع)',noBud:'لا توجد ميزانيات. أضف ميزانية للبيت أو السيارة أو أي بند.',bReq:'اكتب الاسم والمبلغ واختر فئة واحدة على الأقل',over:'زيادة',withdraw:'سحب',addAll:'إضافة كل المجموعات',homeCust:'تخصيص الرئيسية',hc_bal:'بطاقة الملخص الرئيسية',hc_accs:'أرصدة الحسابات',hc_qact:'إجراءات سريعة',hc_alerts:'تنبيهات الالتزامات',hc_recent:'آخر السجلات',lg_lent:'سلفة جديدة (أقرضته)',lg_owe:'دين جديد (اقترضت منه)',lg_recv:'سداد منه لي (استلمت)',lg_paid:'سداد مني له (سددت)',hist:'سجل الحركات',noOpen:'لا يوجد دين مفتوح من هذا النوع',tooMuch:'المبلغ أكبر من المتبقي',colr:'اللون',mostUsed:'الأكثر استخداماً',allCats:'جميع الفئات',subCats:'الفئات الفرعية',settings:'الإعدادات',accsS:'إعدادات الحسابات',look:'المظهر',custom:'عملة أخرى',lib:'مكتبة الفئات الجاهزة',libHint:'اختر المجموعات التي تناسبك وستُضاف مع فئاتها الفرعية، ثم عدّل أو احذف ما تشاء.',addSel:'إضافة المحدد',sub:'فرعية',noCats:'لا توجد فئات بعد. أضف فئة أو اختر من المكتبة الجاهزة.',k_salary:'راتب',k_extra:'دخل إضافي',k_saving:'ادخار',k_other:'أخرى',trend:'اتجاه الرصيد',last30:'آخر 30 يوماً',ver:'الإصدار',rights:'© 2026 رمزي اليافعي. جميع الحقوق محفوظة.',home:'الرئيسية',report:'التقرير',plans:'الخطط',more:'الإعدادات',bal:'رصيد هذا الشهر',inc:'الدخل',exp:'المصروف',recent:'آخر السجلات',none:'لا توجد عمليات بعد في هذه الفترة.',add:'إضافة عملية',type:'النوع',expense:'مصروف',income:'دخل',amt:'المبلغ',cat:'القسم',acc:'الحساب',note:'ملاحظة (اختياري)',date:'التاريخ',save:'حفظ',cancel:'إلغاء',del:'حذف',week:'أسبوع',month:'شهر',all:'الكل',total:'إجمالي المصروف',bills:'الالتزامات الشهرية',goals:'الأهداف',addBill:'إضافة التزام',addGoal:'إضافة هدف',name:'الاسم',day:'يوم الاستحقاق (1-31)',target:'المبلغ المطلوب',saved:'المدخر',pay:'تسديد',paid:'مسدد',due:'يستحق يوم',deposit:'إضافة مبلغ',upcoming:'التزامات قادمة',cats:'الأقسام',accs:'الحسابات (راتب، دخل إضافي...)',addCat:'إضافة قسم',addAcc:'إضافة حساب',icon:'رمز (إيموجي)',lang:'اللغة / Language',lock:'قفل التطبيق برمز',lockOn:'مفعّل',lockOff:'غير مفعّل',pin:'رمز من 4 أرقام',rem:'التذكيرات',addRem:'إضافة تذكير',time:'الوقت',label:'نص التذكير',share:'مشاركة التطبيق',about:'حول البرنامج',cur:'العملة',enter:'أدخل الرمز',wrong:'رمز خاطئ',noRem:'سجّل مصروفاتك اليوم قبل أن تنسى!',noToday:'لم تسجل أي مصروف اليوم. سجّل الآن؟',copied:'تم نسخ الرابط',aboutTxt:'«قرشين» تطبيق بسيط يجيبك على سؤال: وين راح راتبي؟ سجّل مصروفك اليومي، وتابع التزاماتك الشهرية وأهدافك، وشوف تقريرك الأسبوعي بنظرة واحدة. بياناتك تُحفظ على جوالك فقط.',dev:'عن المطور',devTxt:'المطور: رمزي اليافعي. طُوّر بحب لتبسيط إدارة المال، وللاقتراحات والتطوير تواصل مع المطور.',edit:'تعديل',by:'يتطلب إذن الإشعارات لتعمل والتطبيق مفتوح',weekly:'تقرير الفترة',byCat:'حسب القسم',left:'متبقي',freq:'التكرار',monthly:'شهري',yearly:'سنوي',amtPer:'مبلغ القسط / الالتزام',mon:'شهر الاستحقاق الأول (1-12) للربع سنوي والسنوي',totalInst:'الإجمالي (اتركه فارغاً للالتزام المفتوح)',paidSoFar:'سُدد',finished:'مكتمل',debts:'الديون والقروض',addDebt:'إضافة دين',iOwe:'عليّ:',owedMe:'لي:',owe:'عليّ دين',lent:'لي عند الغير',payDebt:'سداد',collect:'تحصيل',who:'الاسم (الشخص أو الجهة)',paidAmt:'المسدد حتى الآن',dueDate:'تاريخ الاستحقاق',budget:'ميزانية شهرية (اختياري)',budgets:'ميزانية الأقسام',accBal:'أرصدة الحسابات',vsPrev:'مقارنة بالفترة السابقة:',auto:'تسجيل تلقائي عند الاستحقاق',theme:'المظهر',themeA:'تلقائي',themeL:'فاتح',themeD:'داكن',color:'لون التطبيق',def:'الافتراضي',backup:'نسخة احتياطية (تصدير)',restore:'استعادة نسخة',backed:'تم حفظ النسخة وانسخت للحافظة أيضاً',restored:'تمت الاستعادة',badFile:'ملف غير صالح',bkRem:'مضى وقت على آخر نسخة احتياطية، خذ نسخة من «الإعدادات»',search:'بحث بالاسم أو المبلغ',budWarn:'اقتربت من ميزانية',budOver:'تجاوزت ميزانية',youOwe:'أنت مدين',youGet:'ستستلم',addPerson:'إضافة شخص',recsN:'سجلات',fAll:'الكل',fLent:'مستحق لي',fOwe:'أنا مدين',fArch:'مؤرشف',dsearch:'البحث في الأشخاص...',phone:'رقم الجوال بالصيغة الدولية، بدون + (اختياري)',addRec:'إضافة سجل',remind:'تذكير عبر واتساب',net:'الصافي',settled:'مسدد بالكامل',dts:'الديون',sepNote:'حساب منفصل تماماً: سداد الدين أو تحصيله لا يؤثر على رصيدك ولا مصروفاتك.',onbTitle:'أهلاً بك في قرشين',onbDesc:'ابدأ بتحديد رصيدك الافتتاحي أو أضف أول عملية لتظهر لك التوقعات والمتاح للصرف تلقائياً.',onbBal:'تعيين رصيد الراتب',onbSkip:'إخفاء',todayLbl:'اليوم',yestLbl:'أمس',viewAll:'عرض الكل',rTab1:'المصروفات',rTab2:'التحليلات والتوقعات',moreCats:'كل الأقسام',hideNums:'إخفاء الأرقام',thisMonth:'هذا الشهر',thisWeek:'هذا الأسبوع',payFrom:'السداد من حساب',confirmPay:'تأكيد السداد',totLoans:'إجمالي المبالغ',totPaid:'المسدد',totRem:'المتبقي الصافي',jamTitle:'الجمعية (الهكبة)',jamAdd:'إنشاء جمعية',jamAmt:'قسط العضو الشهري',jamMembers:'الأعضاء والترتيب',jamAddMem:'إضافة عضو',jamRand:'ترتيب عشوائي',jamPot:'إجمالي الدور',jamRound:'الدور الحالي',jamPaid:'دفع',jamRecv:'استلم الجمعية',jamEmpty:'لا توجد جمعيات بعد. أنشئ جمعية منفصلة لإدارة الأدوار والأعضاء.',jamTotal:'المبلغ الإجمالي للجمعية',jamStart:'شهر البداية',jamShare:'قسط العضو',jamDeliver:'تسليم الدور',jamGotIn:'استلم في',jamDoneEdit:'تم التعديل',jamLocked:'مقفل بعد الاستلام',dup:'تكرار',savRate:'نسبة التوفير',jamNote:'قسم مستقل تماماً عن رصيدك ومصاريفك اليومية.',jamPayout:'دوره الآن',allCatsChip:'كل الفئات',selCatsChip:'فئات محددة',showAllCats:'عرض كل الفئات الفرعية',remBalPct:'متبقي من الرصيد'},
-en:{sentF:'Sent',rcvF:'Received',srchRec:'Search records...',overdue:'Overdue',dueSoon:'due soon',dDate:'Due date (optional)',dLent:'Owed to you',dOwe:'You owe',legPays:'Other payments',lessPaid:'Amount is less than already paid',logHint:'Tap any entry to edit or delete it',stmt:'Statement',csv:'Export transactions CSV (Excel)',csvDone:'File ready',saveFail:'Could not save data (browser storage full). Back up now',undo:'Undo',deleted:'Deleted',receipt:'Receipt photo',attach:'Attach photo',viewImg:'View photo',tags:'Tags (space separated)',tagAll:'All tags',hc_fc:'Spending forecast',fcSoFar:'Spent so far',fcAvg:'Daily average (excl. commitments)',fcProj:'Projected month-end spending',fcDue:'Remaining commitments this month',fcLeft:'Expected left from month income',fcWarn:'At this pace you will exceed this month income',curBal:'Current balance',balFor:'Show balance card for',t_stats:'Stats',t_chart:'Chart',t_trend:'Trend',t_cats:'Categories',t_cal:'Calendar',startBal:'Balance at month start',remain:'Remaining',mSpend:'Monthly spending',todayExp:'Today',dailyAvg:'Daily average',txns:'Transactions',init:'Opening balance',ccUsed:'Used of card limit',ccOver:'Warning: card limit exceeded',ccOverCash:'Warning: cash cap exceeded',inflow:'Incoming',outflow:'Outgoing',active:'active',people:'People',me:'Me',meI:'M',ccPur2:'Purchases to repay (no interest)',ccDrawn2:'Cash withdrawn this month',ccLeft2:'Left of monthly cash cap',ccCapNow:'Current cap',ccNext:'Next month cash cap after reduction',ccLimit:'Card limit (display only)',ccAvail:'Available of card limit',ccCashOwed:'Unpaid cash withdrawals',ccPay:'Pay',ccDraw:'Cash withdrawal',negBal:'Warning: account balance is negative',f_monthly:'Monthly',f_quarterly:'Quarterly',f_yearly:'Yearly',f_custom:'Custom date',cdLbl:'Due date (for custom)',ccDrawn:'Withdrawn this month',ccLeft:'Left of this month cap',ccCap:'Target cap after reduction',ccBase:'Base cap',routeTo:'Route received amount to',noRoute:'No routing',settleCC:'Pay card',fromDebt:'Recovered debts',gDue:'Target date (optional)',gHold:'Where the money is',gHold1:'In my spendable accounts (deducted)',gHold0:'In a separate account (not deducted)',perMonth:'/month',sfBal:'Counted account balances',sfDue:'Commitments due this month',sfProv:'Periodic reserve (yearly items)',sfGoal:'Reserved for goals',dueToday:'Due today',dueIn:'Due in',dayWord:'days',period:'Period',weekly2:'Weekly',quick:'Quick add',k_credit:'Credit card',cash:'Cash withdrawal',ccPur:'Purchases to repay (no interest)',ccCash:'Cash still owed',ccPurHint:'Repay purchases in full before the due date',ccCashM:'Cash this month / cap',ccStart:'Current monthly cash cap',ccStep:'Monthly cap reduction',hc_cc:'Credit card',hc_lent:'Owed to me',lentNote:'Not counted in Safe to spend',msum:'Month summary',mClose:'Close month & save summary',mPast:'Saved summaries',mSaved:'Month summary saved',mNet:'Net',safe:'Safe to spend',safeCalc:'Balances − due commitments',perDay:'You can spend per day',daysLeft:'days left',nw:'Net worth',nwAcc:'Account balances',nwLent:'Owed to me',nwOwe:'I owe',nwInst:'Installments left',xf:'Transfer',xfFrom:'From account',xfTo:'To account',xfSame:'Pick two different accounts',safeAcc:'Count in Safe to spend',yes:'Yes',no:'No',hc_safe:'Safe to spend',hc_nw:'Net worth',pBud:'Budgets',addBud:'Add budget',bAcc:'Linked account',allAcc:'All accounts',bCats:'Included categories',pick:'Pick a category',generalIn:'General (no sub)',noBud:'No budgets yet. Add one for home, car or anything.',bReq:'Enter name, amount and pick at least one category',over:'over',withdraw:'Withdraw',addAll:'Add all groups',homeCust:'Customize home',hc_bal:'Main summary card',hc_accs:'Account balances',hc_qact:'Quick actions',hc_alerts:'Commitment alerts',hc_recent:'Recent records',lg_lent:'New loan (I lent)',lg_owe:'New debt (I borrowed)',lg_recv:'Repayment received',lg_paid:'Repayment I made',hist:'History',noOpen:'No open debt of this type',tooMuch:'Amount exceeds remaining',colr:'Color',mostUsed:'Most used',allCats:'All categories',subCats:'Sub-categories',settings:'Settings',accsS:'Account settings',look:'Appearance',custom:'Other currency',lib:'Ready-made category library',libHint:'Pick the groups you want. They are added with their sub-categories, then edit or delete as you like.',addSel:'Add selected',sub:'Sub',noCats:'No categories yet. Add one or pick from the library.',k_salary:'Salary',k_extra:'Side income',k_saving:'Savings',k_other:'Other',trend:'Balance trend',last30:'Last 30 days',ver:'Version',rights:'© 2026 Ramzi Alyafei. All rights reserved.',home:'Home',report:'Report',plans:'Plans',more:'Settings',bal:"This month's balance",inc:'Income',exp:'Expenses',recent:'Recent transactions',none:'Nothing yet for this period.',add:'Add transaction',type:'Type',expense:'Expense',income:'Income',amt:'Amount',cat:'Category',acc:'Account',note:'Note (optional)',date:'Date',save:'Save',cancel:'Cancel',del:'Delete',week:'Week',month:'Month',all:'All',total:'Total spent',bills:'Monthly commitments',goals:'Goals',addBill:'Add commitment',addGoal:'Add goal',name:'Name',day:'Due day (1-31)',target:'Target amount',saved:'Saved',pay:'Pay',paid:'Paid',due:'Due on day',deposit:'Add money',upcoming:'Upcoming commitments',cats:'Categories',accs:'Accounts (salary, side income...)',addCat:'Add category',addAcc:'Add account',icon:'Icon (emoji)',lang:'اللغة / Language',lock:'App passcode lock',lockOn:'On',lockOff:'Off',pin:'4-digit code',rem:'Reminders',addRem:'Add reminder',time:'Time',label:'Reminder text',share:'Share the app',about:'About',cur:'Currency',enter:'Enter passcode',wrong:'Wrong passcode',noRem:'Log your expenses before you forget!',noToday:'No expenses logged today. Add one now?',copied:'Link copied',aboutTxt:'"Qirshain" answers one question: where did my salary go? Log daily spending, track monthly commitments and goals, and see your weekly report at a glance. Your data stays on your phone.',dev:'About the developer',devTxt:'Developer: Ramzi Alyafei. Built to make money management simple. Contact the developer for feedback.',edit:'Edit',by:'Notifications work while the app is open',weekly:'Period report',byCat:'By category',left:'left',freq:'Repeat',monthly:'Monthly',yearly:'Yearly',amtPer:'Installment / payment amount',mon:'First due month (1-12) for quarterly/yearly',totalInst:'Total (leave empty for open-ended)',paidSoFar:'Paid',finished:'Completed',debts:'Debts & loans',addDebt:'Add debt',iOwe:'I owe:',owedMe:'Owed to me:',owe:'I owe',lent:'Owed to me',payDebt:'Pay',collect:'Collect',who:'Name (person or company)',paidAmt:'Paid so far',dueDate:'Due date',budget:'Monthly budget (optional)',budgets:'Category budgets',accBal:'Account balances',vsPrev:'vs previous period:',auto:'Auto-log when due',theme:'Appearance',themeA:'Auto',themeL:'Light',themeD:'Dark',color:'App color',def:'Default',backup:'Backup (export)',restore:'Restore backup',backed:'Backup saved and copied to clipboard',restored:'Restored',badFile:'Invalid file',bkRem:'It has been a while since your last backup. Back up from Settings',search:'Search by name or amount',budWarn:'Nearing budget:',budOver:'Over budget:',youOwe:'You owe',youGet:'You will receive',addPerson:'Add person',recsN:'records',fAll:'All',fLent:'Owed to me',fOwe:'I owe',fArch:'Archived',dsearch:'Search people...',phone:'Phone, international format, no + (optional)',addRec:'Add record',remind:'WhatsApp reminder',net:'Net',settled:'Settled',dts:'Debts',sepNote:'A fully separate ledger: paying or collecting a debt never affects your balance or expenses.',onbTitle:'Welcome to Qirshain',onbDesc:'Set an opening salary balance or add your first transaction to unlock forecasts and Safe to Spend.',onbBal:'Set salary balance',onbSkip:'Dismiss',todayLbl:'Today',yestLbl:'Yesterday',viewAll:'View all',rTab1:'Expenses',rTab2:'Insights & Forecast',moreCats:'All categories',hideNums:'Hide numbers',thisMonth:'This month',thisWeek:'This week',payFrom:'Pay from account',confirmPay:'Confirm payment',totLoans:'Total amount',totPaid:'Paid',totRem:'Net remaining',jamTitle:"Jam'iyah (Savings Circle)",jamAdd:'New circle',jamAmt:'Monthly share',jamMembers:'Members & order',jamAddMem:'Add member',jamRand:'Shuffle order',jamPot:'Total pot',jamRound:'Current round',jamPaid:'Paid',jamRecv:'Received pot',jamEmpty:'No savings circles yet. Create one to manage rounds and members.',jamTotal:'Total circle amount',jamStart:'Start month',jamShare:'Member share',jamDeliver:'Mark received',jamGotIn:'Received in',jamDoneEdit:'Done',jamLocked:'Locked after receipt',dup:'Duplicate',savRate:'Savings rate',jamNote:'Completely separate from your balance and expenses.',jamPayout:'Up next',allCatsChip:'All categories',selCatsChip:'Specific categories',showAllCats:'Show all sub-categories',remBalPct:'Remaining of balance'}};
+const T={ar:{sentF:'المرسلة',rcvF:'المستلمة',srchRec:'البحث في السجلات...',overdue:'متأخر',dueSoon:'تستحق قريباً',dDate:'تاريخ الاستحقاق (اختياري)',dLent:'يستحق لك',dOwe:'عليك',legPays:'دفعات أخرى',lessPaid:'المبلغ أقل من المسدد حتى الآن',logHint:'اضغط على أي حركة لتعديلها أو حذفها',stmt:'كشف حساب',csv:'تصدير المعاملات CSV (Excel)',csvDone:'تم تجهيز الملف',saveFail:'تعذّر حفظ البيانات (مساحة المتصفح ممتلئة). صدّر نسخة احتياطية الآن',undo:'تراجع',deleted:'تم الحذف',receipt:'صورة الفاتورة',attach:'إرفاق صورة',viewImg:'عرض الصورة',tags:'الوسوم (افصل بمسافة)',tagAll:'كل الوسوم',hc_fc:'توقع المصروف',fcSoFar:'المصروف حتى الآن',fcAvg:'معدل الصرف اليومي (بدون الالتزامات)',fcProj:'توقع المصروف نهاية الشهر',fcDue:'التزامات متبقية هذا الشهر',fcLeft:'المتوقع بعد المصروف من دخل الشهر',fcWarn:'بهذا المعدل ستتجاوز دخل هذا الشهر',curBal:'الرصيد الحالي',balFor:'عرض بطاقة الرصيد لـ',t_stats:'إحصائيات',t_chart:'مخطط',t_trend:'اتجاه',t_cats:'فئات',t_cal:'تقويم',startBal:'الرصيد في بداية الشهر',remain:'المتبقي من الرصيد',mSpend:'الإنفاق الشهري',todayExp:'مصروف اليوم',dailyAvg:'المعدل اليومي',txns:'المعاملات',init:'الرصيد الافتتاحي',ccUsed:'المستخدم من حد البطاقة',ccOver:'تنبيه: تجاوزت حد البطاقة',ccOverCash:'تنبيه: تجاوزت سقف السحب النقدي',inflow:'أموال واردة',outflow:'أموال صادرة',active:'نشط',people:'الأشخاص',me:'أنا',meI:'أ',ccPur2:'المشتريات للسداد بدون فوائد',ccDrawn2:'المسحوب نقداً هذا الشهر',ccLeft2:'المتبقي من سقف السحب الشهري',ccCapNow:'السقف الحالي',ccNext:'سقف السحب للشهر القادم بعد التخفيض',ccLimit:'حد البطاقة (للعرض فقط)',ccAvail:'المتاح من حد البطاقة',ccCashOwed:'السحب النقدي غير المسدد',ccPay:'سداد',ccDraw:'سحب نقدي',negBal:'تنبيه: رصيد الحساب سالب',f_monthly:'شهري',f_quarterly:'ربع سنوي',f_yearly:'سنوي',f_custom:'بتاريخ محدد',cdLbl:'تاريخ الاستحقاق (للمخصص بتاريخ)',ccDrawn:'المسحوب هذا الشهر',ccLeft:'المتبقي من سقف الشهر',ccCap:'السقف المستهدف بعد التخفيض',ccBase:'السقف الأساسي',routeTo:'توجيه المبلغ إلى حساب',noRoute:'بدون توجيه (دفتر الديون فقط)',settleCC:'سداد بطاقة',fromDebt:'مستحقات مستردة',gDue:'الموعد المستهدف (اختياري)',gHold:'مكان المبلغ المدخَّر',gHold1:'داخل حساباتي المتاحة (يُخصم من المتاح)',gHold0:'في حساب منفصل (لا يُخصم)',perMonth:'شهرياً',sfBal:'أرصدة الحسابات المحسوبة',sfDue:'التزامات مستحقة هذا الشهر',sfProv:'مخصصات دورية (التزامات سنوية)',sfGoal:'محجوز للأهداف',dueToday:'يستحق اليوم',dueIn:'يستحق بعد',dayWord:'يوم',period:'الفترة',weekly2:'أسبوعي',quick:'إدخال سريع',k_credit:'بطاقة ائتمان',cash:'سحب نقدي',ccPur:'مشتريات للسداد (بدون فوائد)',ccCash:'سحب نقدي متبقٍ',ccPurHint:'سدّد المشتريات كاملة قبل الاستحقاق',ccCashM:'السحب النقدي هذا الشهر / السقف',ccStart:'سقف السحب النقدي الشهري الحالي',ccStep:'التخفيض الشهري للسقف',hc_cc:'بطاقة الائتمان',hc_lent:'المستحق لي',lentNote:'لا يُحسب ضمن المتاح للصرف',msum:'ملخص الشهر',mClose:'إغلاق الشهر وحفظ الملخص',mPast:'الملخصات المحفوظة',mSaved:'تم حفظ ملخص الشهر',mNet:'الصافي',safe:'المتاح للصرف',safeCalc:'الأرصدة − الالتزامات المستحقة',perDay:'تقدر تصرف يومياً',daysLeft:'يوم متبقٍ',nw:'صافي الثروة',nwAcc:'أرصدة الحسابات',nwLent:'لي عند الغير',nwOwe:'ديون عليّ',nwInst:'أقساط متبقية',xf:'تحويل',xfFrom:'من حساب',xfTo:'إلى حساب',xfSame:'اختر حسابين مختلفين',safeAcc:'يُحتسب في «المتاح للصرف»',yes:'نعم',no:'لا',hc_safe:'المتاح للصرف',hc_nw:'صافي الثروة',pBud:'الميزانيات',addBud:'إضافة ميزانية',bAcc:'الحساب المرتبط',allAcc:'كل الحسابات',bCats:'الفئات المشمولة',pick:'اختر القسم',generalIn:'عام (بدون فرع)',noBud:'لا توجد ميزانيات. أضف ميزانية للبيت أو السيارة أو أي بند.',bReq:'اكتب الاسم والمبلغ واختر فئة واحدة على الأقل',over:'زيادة',withdraw:'سحب',addAll:'إضافة كل المجموعات',homeCust:'تخصيص الرئيسية',hc_bal:'بطاقة الملخص الرئيسية',hc_accs:'أرصدة الحسابات',hc_alerts:'تنبيهات الالتزامات',hc_recent:'آخر السجلات',lg_lent:'سلفة جديدة (أقرضته)',lg_owe:'دين جديد (اقترضت منه)',lg_recv:'سداد منه لي (استلمت)',lg_paid:'سداد مني له (سددت)',hist:'سجل الحركات',noOpen:'لا يوجد دين مفتوح من هذا النوع',tooMuch:'المبلغ أكبر من المتبقي',colr:'اللون',mostUsed:'الأكثر استخداماً',allCats:'جميع الفئات',subCats:'الفئات الفرعية',settings:'الإعدادات',accsS:'إعدادات الحسابات',look:'المظهر',custom:'عملة أخرى',lib:'مكتبة الفئات الجاهزة',libHint:'اختر المجموعات التي تناسبك وستُضاف مع فئاتها الفرعية، ثم عدّل أو احذف ما تشاء.',addSel:'إضافة المحدد',sub:'فرعية',noCats:'لا توجد فئات بعد. أضف فئة أو اختر من المكتبة الجاهزة.',k_salary:'راتب',k_extra:'دخل إضافي',k_saving:'ادخار',k_other:'أخرى',trend:'اتجاه الرصيد',last30:'آخر 30 يوماً',ver:'الإصدار',rights:'© 2026 رمزي اليافعي. جميع الحقوق محفوظة.',home:'الرئيسية',report:'التقرير',plans:'الخطط',more:'الإعدادات',bal:'رصيد هذا الشهر',inc:'الدخل',exp:'المصروف',recent:'آخر السجلات',none:'لا توجد عمليات بعد في هذه الفترة.',add:'إضافة عملية',type:'النوع',expense:'مصروف',income:'دخل',amt:'المبلغ',cat:'القسم',acc:'الحساب',note:'ملاحظة (اختياري)',date:'التاريخ',save:'حفظ',cancel:'إلغاء',del:'حذف',week:'أسبوع',month:'شهر',all:'الكل',total:'إجمالي المصروف',bills:'الالتزامات الشهرية',goals:'الأهداف',addBill:'إضافة التزام',addGoal:'إضافة هدف',name:'الاسم',day:'يوم الاستحقاق (1-31)',target:'المبلغ المطلوب',saved:'المدخر',pay:'تسديد',paid:'مسدد',due:'يستحق يوم',deposit:'إضافة مبلغ',upcoming:'التزامات قادمة',cats:'الأقسام',accs:'الحسابات (راتب، دخل إضافي...)',addCat:'إضافة قسم',addAcc:'إضافة حساب',icon:'رمز (إيموجي)',lang:'اللغة / Language',lock:'قفل التطبيق برمز',lockOn:'مفعّل',lockOff:'غير مفعّل',pin:'رمز من 4 أرقام',rem:'التذكيرات',addRem:'إضافة تذكير',time:'الوقت',label:'نص التذكير',share:'مشاركة التطبيق',about:'حول البرنامج',cur:'العملة',enter:'أدخل الرمز',wrong:'رمز خاطئ',noRem:'سجّل مصروفاتك اليوم قبل أن تنسى!',noToday:'لم تسجل أي مصروف اليوم. سجّل الآن؟',copied:'تم نسخ الرابط',aboutTxt:'«قرشين» تطبيق بسيط يجيبك على سؤال: وين راح راتبي؟ سجّل مصروفك اليومي، وتابع التزاماتك الشهرية وأهدافك، وشوف تقريرك الأسبوعي بنظرة واحدة. بياناتك تُحفظ على جوالك فقط.',dev:'عن المطور',devTxt:'المطور: رمزي اليافعي. طُوّر بحب لتبسيط إدارة المال، وللاقتراحات والتطوير تواصل مع المطور.',edit:'تعديل',by:'يتطلب إذن الإشعارات لتعمل والتطبيق مفتوح',weekly:'تقرير الفترة',byCat:'حسب القسم',left:'متبقي',freq:'التكرار',monthly:'شهري',yearly:'سنوي',amtPer:'مبلغ القسط / الالتزام',mon:'شهر الاستحقاق الأول (1-12) للربع سنوي والسنوي',totalInst:'الإجمالي (اتركه فارغاً للالتزام المفتوح)',paidSoFar:'سُدد',finished:'مكتمل',debts:'الديون والقروض',addDebt:'إضافة دين',iOwe:'عليّ:',owedMe:'لي:',owe:'عليّ دين',lent:'لي عند الغير',payDebt:'سداد',collect:'تحصيل',who:'الاسم (الشخص أو الجهة)',paidAmt:'المسدد حتى الآن',dueDate:'تاريخ الاستحقاق',budget:'ميزانية شهرية (اختياري)',budgets:'ميزانية الأقسام',accBal:'أرصدة الحسابات',vsPrev:'مقارنة بالفترة السابقة:',auto:'تسجيل تلقائي عند الاستحقاق',theme:'المظهر',themeA:'تلقائي',themeL:'فاتح',themeD:'داكن',color:'لون التطبيق',def:'الافتراضي',backup:'نسخة احتياطية (تصدير)',restore:'استعادة نسخة',backed:'تم حفظ النسخة وانسخت للحافظة أيضاً',restored:'تمت الاستعادة',badFile:'ملف غير صالح',bkRem:'مضى وقت على آخر نسخة احتياطية، خذ نسخة من «الإعدادات»',search:'بحث بالاسم أو المبلغ',budWarn:'اقتربت من ميزانية',budOver:'تجاوزت ميزانية',youOwe:'أنت مدين',youGet:'ستستلم',addPerson:'إضافة شخص',recsN:'سجلات',fAll:'الكل',fLent:'مستحق لي',fOwe:'أنا مدين',fArch:'مؤرشف',dsearch:'البحث في الأشخاص...',phone:'رقم الجوال بالصيغة الدولية، بدون + (اختياري)',addRec:'إضافة سجل',remind:'تذكير عبر واتساب',net:'الصافي',settled:'مسدد بالكامل',dts:'الديون',sepNote:'حساب منفصل تماماً: سداد الدين أو تحصيله لا يؤثر على رصيدك ولا مصروفاتك.',onbTitle:'أهلاً بك في قرشين',onbDesc:'ابدأ بتحديد رصيدك الافتتاحي أو أضف أول عملية لتظهر لك التوقعات والمتاح للصرف تلقائياً.',onbBal:'تعيين رصيد الراتب',onbSkip:'إخفاء',todayLbl:'اليوم',yestLbl:'أمس',viewAll:'عرض المزيد',rTab1:'المصروفات',rTab2:'التحليلات',rTab3:'السيارة',moreCats:'كل الأقسام',hideNums:'إخفاء الأرقام',thisMonth:'هذا الشهر',thisWeek:'هذا الأسبوع',payFrom:'السداد من حساب',confirmPay:'تأكيد السداد',totLoans:'إجمالي المبالغ',totPaid:'المسدد',totRem:'المتبقي الصافي',jamTitle:'الجمعية (الهكبة)',jamAdd:'إنشاء جمعية',jamAmt:'قسط العضو الشهري',jamMembers:'الأعضاء والترتيب',jamAddMem:'إضافة عضو',jamRand:'ترتيب عشوائي',jamPot:'إجمالي الدور',jamRound:'الدور الحالي',jamPaid:'دفع',jamRecv:'استلم الجمعية',jamEmpty:'لا توجد جمعيات بعد. أنشئ جمعية منفصلة لإدارة الأدوار والأعضاء.',jamNote:'قسم مستقل تماماً عن رصيدك ومصاريفك اليومية.',jamPayout:'دوره الآن',allCatsChip:'كل الفئات',selCatsChip:'فئات محددة',showAllCats:'عرض كل الفئات الفرعية',remBalPct:'متبقي من الرصيد',jamTotal:'المبلغ الإجمالي للجمعية',jamStart:'شهر البداية',jamShare:'قسط العضو',jamDeliver:'تسليم الدور',jamGotIn:'استلم في',jamDoneEdit:'تم التعديل',jamLocked:'مقفل بعد الاستلام',dup:'تكرار',savRate:'نسبة التوفير',isLoan:'ربط بالديون (سلفة / دين)؟',loanOwe:'نعم، سلفة عليّ (أقترض)',loanLent:'نعم، سلفة لغيري (أُقرض)',beneficiary:'المستفيد / المدين',newPerson:'+ شخص جديد (يدوي)',enterPersonName:'اكتب اسم الشخص',carTitle:'متابعة مصاريف السيارة',carAdd:'تسجيل مصروف سيارة',carFuel:'البنزين',carMaint:'الصيانة والباقي',carOdo:'عداد الكيلومترات (كم)',carLiters:'اللترات (للبنزين)',carNextOil:'تنبيه الصيانة القادمة (كم)',carEfficiency:'معدل الاستهلاك',carKmPerL:'كم / لتر',carCostKm:'التكلفة / كم',carEmpty:'لا توجد سجلات للمركبة هذا الشهر. سجّل تعبئة بنزين أو صيانة لتظهر لك الإحصائيات.',carType:'نوع المصروف',tagFilter:'تصفية بالوسم'},
+en:{sentF:'Sent',rcvF:'Received',srchRec:'Search records...',overdue:'Overdue',dueSoon:'due soon',dDate:'Due date (optional)',dLent:'Owed to you',dOwe:'You owe',legPays:'Other payments',lessPaid:'Amount is less than already paid',logHint:'Tap any entry to edit or delete it',stmt:'Statement',csv:'Export transactions CSV (Excel)',csvDone:'File ready',saveFail:'Could not save data (browser storage full). Back up now',undo:'Undo',deleted:'Deleted',receipt:'Receipt photo',attach:'Attach photo',viewImg:'View photo',tags:'Tags (space separated)',tagAll:'All tags',hc_fc:'Spending forecast',fcSoFar:'Spent so far',fcAvg:'Daily average (excl. commitments)',fcProj:'Projected month-end spending',fcDue:'Remaining commitments this month',fcLeft:'Expected left from month income',fcWarn:'At this pace you will exceed this month income',curBal:'Current balance',balFor:'Show balance card for',t_stats:'Stats',t_chart:'Chart',t_trend:'Trend',t_cats:'Categories',t_cal:'Calendar',startBal:'Balance at month start',remain:'Remaining',mSpend:'Monthly spending',todayExp:'Today',dailyAvg:'Daily average',txns:'Transactions',init:'Opening balance',ccUsed:'Used of card limit',ccOver:'Warning: card limit exceeded',ccOverCash:'Warning: cash cap exceeded',inflow:'Incoming',outflow:'Outgoing',active:'active',people:'People',me:'Me',meI:'M',ccPur2:'Purchases to repay (no interest)',ccDrawn2:'Cash withdrawn this month',ccLeft2:'Left of monthly cash cap',ccCapNow:'Current cap',ccNext:'Next month cash cap after reduction',ccLimit:'Card limit (display only)',ccAvail:'Available of card limit',ccCashOwed:'Unpaid cash withdrawals',ccPay:'Pay',ccDraw:'Cash withdrawal',negBal:'Warning: account balance is negative',f_monthly:'Monthly',f_quarterly:'Quarterly',f_yearly:'Yearly',f_custom:'Custom date',cdLbl:'Due date (for custom)',ccDrawn:'Withdrawn this month',ccLeft:'Left of this month cap',ccCap:'Target cap after reduction',ccBase:'Base cap',routeTo:'Route amount to account',noRoute:'No routing (Debts ledger only)',settleCC:'Pay card',fromDebt:'Recovered debts',gDue:'Target date (optional)',gHold:'Where the money is',gHold1:'In my spendable accounts (deducted)',gHold0:'In a separate account (not deducted)',perMonth:'/month',sfBal:'Counted account balances',sfDue:'Commitments due this month',sfProv:'Periodic reserve (yearly items)',sfGoal:'Reserved for goals',dueToday:'Due today',dueIn:'Due in',dayWord:'days',period:'Period',weekly2:'Weekly',quick:'Quick add',k_credit:'Credit card',cash:'Cash withdrawal',ccPur:'Purchases to repay (no interest)',ccCash:'Cash still owed',ccPurHint:'Repay purchases in full before the due date',ccCashM:'Cash this month / cap',ccStart:'Current monthly cash cap',ccStep:'Monthly cap reduction',hc_cc:'Credit card',hc_lent:'Owed to me',lentNote:'Not counted in Safe to spend',msum:'Month summary',mClose:'Close month & save summary',mPast:'Saved summaries',mSaved:'Month summary saved',mNet:'Net',safe:'Safe to spend',safeCalc:'Balances − due commitments',perDay:'You can spend per day',daysLeft:'days left',nw:'Net worth',nwAcc:'Account balances',nwLent:'Owed to me',nwOwe:'I owe',nwInst:'Installments left',xf:'Transfer',xfFrom:'From account',xfTo:'To account',xfSame:'Pick two different accounts',safeAcc:'Count in Safe to spend',yes:'Yes',no:'No',hc_safe:'Safe to spend',hc_nw:'Net worth',pBud:'Budgets',addBud:'Add budget',bAcc:'Linked account',allAcc:'All accounts',bCats:'Included categories',pick:'Pick a category',generalIn:'General (no sub)',noBud:'No budgets yet. Add one for home, car or anything.',bReq:'Enter name, amount and pick at least one category',over:'over',withdraw:'Withdraw',addAll:'Add all groups',homeCust:'Customize home',hc_bal:'Main summary card',hc_accs:'Account balances',hc_alerts:'Commitment alerts',hc_recent:'Recent records',lg_lent:'New loan (I lent)',lg_owe:'New debt (I borrowed)',lg_recv:'Repayment received',lg_paid:'Repayment I made',hist:'History',noOpen:'No open debt of this type',tooMuch:'Amount exceeds remaining',colr:'Color',mostUsed:'Most used',allCats:'All categories',subCats:'Sub-categories',settings:'Settings',accsS:'Account settings',look:'Appearance',custom:'Other currency',lib:'Ready-made category library',libHint:'Pick the groups you want. They are added with their sub-categories, then edit or delete as you like.',addSel:'Add selected',sub:'Sub',noCats:'No categories yet. Add one or pick from the library.',k_salary:'Salary',k_extra:'Side income',k_saving:'Savings',k_other:'Other',trend:'Balance trend',last30:'Last 30 days',ver:'Version',rights:'© 2026 Ramzi Alyafei. All rights reserved.',home:'Home',report:'Report',plans:'Plans',more:'Settings',bal:"This month's balance",inc:'Income',exp:'Expenses',recent:'Recent transactions',none:'Nothing yet for this period.',add:'Add transaction',type:'Type',expense:'Expense',income:'Income',amt:'Amount',cat:'Category',acc:'Account',note:'Note (optional)',date:'Date',save:'Save',cancel:'Cancel',del:'Delete',week:'Week',month:'Month',all:'All',total:'Total spent',bills:'Monthly commitments',goals:'Goals',addBill:'Add commitment',addGoal:'Add goal',name:'Name',day:'Due day (1-31)',target:'Target amount',saved:'Saved',pay:'Pay',paid:'Paid',due:'Due on day',deposit:'Add money',upcoming:'Upcoming commitments',cats:'Categories',accs:'Accounts (salary, side income...)',addCat:'Add category',addAcc:'Add account',icon:'Icon (emoji)',lang:'اللغة / Language',lock:'App passcode lock',lockOn:'On',lockOff:'Off',pin:'4-digit code',rem:'Reminders',addRem:'Add reminder',time:'Time',label:'Reminder text',share:'Share the app',about:'About',cur:'Currency',enter:'Enter passcode',wrong:'Wrong passcode',noRem:'Log your expenses before you forget!',noToday:'No expenses logged today. Add one now?',copied:'Link copied',aboutTxt:'"Qirshain" answers one question: where did my salary go? Log daily spending, track monthly commitments and goals, and see your weekly report at a glance. Your data stays on your phone.',dev:'About the developer',devTxt:'Developer: Ramzi Alyafei. Built to make money management simple. Contact the developer for feedback.',edit:'Edit',by:'Notifications work while the app is open',weekly:'Period report',byCat:'By category',left:'left',freq:'Repeat',monthly:'Monthly',yearly:'Yearly',amtPer:'Installment / payment amount',mon:'First due month (1-12) for quarterly/yearly',totalInst:'Total (leave empty for open-ended)',paidSoFar:'Paid',finished:'Completed',debts:'Debts & loans',addDebt:'Add debt',iOwe:'I owe:',owedMe:'Owed to me:',owe:'I owe',lent:'Owed to me',payDebt:'Pay',collect:'Collect',who:'Name (person or company)',paidAmt:'Paid so far',dueDate:'Due date',budget:'Monthly budget (optional)',budgets:'Category budgets',accBal:'Account balances',vsPrev:'vs previous period:',auto:'Auto-log when due',theme:'Appearance',themeA:'Auto',themeL:'Light',themeD:'Dark',color:'App color',def:'Default',backup:'Backup (export)',restore:'Restore backup',backed:'Backup saved and copied to clipboard',restored:'Restored',badFile:'Invalid file',bkRem:'It has been a while since your last backup. Back up from Settings',search:'Search by name or amount',budWarn:'Nearing budget:',budOver:'Over budget:',youOwe:'You owe',youGet:'You will receive',addPerson:'Add person',recsN:'records',fAll:'All',fLent:'Owed to me',fOwe:'I owe',fArch:'Archived',dsearch:'Search people...',phone:'Phone, international format, no + (optional)',addRec:'Add record',remind:'WhatsApp reminder',net:'Net',settled:'Settled',dts:'Debts',sepNote:'A fully separate ledger: paying or collecting a debt never affects your balance or expenses.',onbTitle:'Welcome to Qirshain',onbDesc:'Set an opening salary balance or add your first transaction to unlock forecasts and Safe to Spend.',onbBal:'Set salary balance',onbSkip:'Dismiss',todayLbl:'Today',yestLbl:'Yesterday',viewAll:'View more',rTab1:'Expenses',rTab2:'Insights',rTab3:'Car',moreCats:'All categories',hideNums:'Hide numbers',thisMonth:'This month',thisWeek:'This week',payFrom:'Pay from account',confirmPay:'Confirm payment',totLoans:'Total amount',totPaid:'Paid',totRem:'Net remaining',jamTitle:"Jam'iyah",jamAdd:'New circle',jamAmt:'Monthly share',jamMembers:'Members & order',jamAddMem:'Add member',jamRand:'Shuffle order',jamPot:'Total pot',jamRound:'Current round',jamPaid:'Paid',jamRecv:'Received pot',jamEmpty:'No savings circles yet. Create one to manage rounds and members.',jamNote:'Completely separate from your balance and expenses.',jamPayout:'Up next',allCatsChip:'All categories',selCatsChip:'Specific categories',showAllCats:'Show all sub-categories',remBalPct:'Remaining of balance',jamTotal:'Total circle amount',jamStart:'Start month',jamShare:'Member share',jamDeliver:'Mark received',jamGotIn:'Received in',jamDoneEdit:'Done',jamLocked:'Locked after receipt',dup:'Duplicate',savRate:'Savings rate',isLoan:'Link to Debts (loan)?',loanOwe:'Yes, I borrowed (I owe)',loanLent:'Yes, I lent (owed to me)',beneficiary:'Person / Beneficiary',newPerson:'+ New person (manual)',enterPersonName:'Enter person name',carTitle:'Vehicle Expense Tracker',carAdd:'Log car expense',carFuel:'Fuel',carMaint:'Maintenance & other',carOdo:'Odometer (km)',carLiters:'Liters (fuel)',carNextOil:'Next service at (km)',carEfficiency:'Efficiency',carKmPerL:'km / L',carCostKm:'Cost / km',carEmpty:'No vehicle records this month. Log fuel or maintenance to see stats.',carType:'Expense type',tagFilter:'Tag filter'}};
 
-const DEF={lang:'ar',cur:'ر.س',pin:'',tab:'home',cats:[],accs:[{id:'a1',ar:'الراتب',en:'Salary',kind:'salary'},{id:'a2',ar:'دخل إضافي',en:'Side income',kind:'extra'},{id:'a3',ar:'الادخار',en:'Savings',kind:'saving'}],tx:[],bills:[],goals:[],debts:[],jams:[],rems:[{id:'r1',time:'21:00',label:'',on:true}]};
+const DEF={lang:'ar',cur:'ر.س',pin:'',tab:'home',cats:[],accs:[{id:'a1',ar:'الراتب',en:'Salary',kind:'salary'},{id:'a2',ar:'دخل إضافي',en:'Side income',kind:'extra'},{id:'a3',ar:'الادخار',en:'Savings',kind:'saving'}],tx:[],bills:[],goals:[],debts:[],jams:[],car:{nextOil:0},rems:[{id:'r1',time:'21:00',label:'',on:true}]};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('masrouf')||'{}'))}catch(e){S=JSON.parse(JSON.stringify(DEF))}
-S.jams=S.jams||[];
+S.jams=S.jams||[];S.car=S.car||{nextOil:0};
 const save=()=>{try{localStorage.setItem('masrouf',JSON.stringify(S))}catch(e){if(!window._sw){window._sw=1;try{toast(t('saveFail'))}catch(x){}}}};
 const t=k=>T[S.lang][k]||k;const nm=o=>o[S.lang]||o.ar;
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -726,7 +524,7 @@ function applyTheme(){
 function themeCycle(){S.theme=({auto:'light',light:'dark',dark:'auto'})[S.theme||'auto'];save();go(null,true)}
 function colorForm(){form(t('color'),[{k:'c',l:t('color'),v:S.color||'',o:[['',t('def')],['#3F51B5','Indigo'],['#6750A4','Material Purple'],['#006A6A','Teal'],['#146C2E','Emerald'],['#984061','Rose'],['#7D5700','Amber']]}],v=>{S.color=v.c})}
 function backup(){const j=JSON.stringify(S);try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download='qirshain-'+today()+'.json';a.click()}catch(e){}try{navigator.clipboard.writeText(j)}catch(e){}S.lb=today();save();toast(t('backed'));go(null,true)}
-function restore(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.tx||!d.cats)throw 0;S=Object.assign({},DEF,d);S.jams=S.jams||[];migrateDebts();initLib();migCash();save();go();toast(t('restored'))}catch(e){toast(t('badFile'))}};r.readAsText(i.files[0])};i.click()}
+function restore(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.tx||!d.cats)throw 0;S=Object.assign({},DEF,d);S.jams=S.jams||[];S.car=S.car||{nextOil:0};migrateDebts();initLib();migCash();save();go();toast(t('restored'))}catch(e){toast(t('badFile'))}};r.readAsText(i.files[0])};i.click()}
 function chk(r){if(r.type!='exp')return;allBudgets().filter(b=>bIn(b,r)).forEach(b=>{const v=bSpent(b);if(v>=b.amt)toast(t('budOver')+' '+b.name);else if(v>=b.amt*0.8)toast(t('budWarn')+' '+b.name)})}
 function autoPost(){const n=new Date();let ch=0;S.bills.forEach(b=>{if(b.auto!='1'||paid(b))return;let d;if(!b.freq||b.freq=='monthly')d=new Date(n.getFullYear(),n.getMonth(),Math.min(b.day,new Date(n.getFullYear(),n.getMonth()+1,0).getDate()));else if(b.freq=='custom')d=b.cd?new Date(b.cd):null;else d=dues(b).find(sameM);if(!d||d>n)return;S.tx.push({id:uid(),type:'exp',amt:b.total>0?Math.min(b.amt,rem(b)):b.amt,cat:b.cat,acc:b.acc||S.accs[0]?.id,note:b.name,date:ymd(d),bill:b.id});ch=1});if(ch)save()}
 
@@ -769,7 +567,7 @@ function budTogCat(cid){bf.cats=bf.cats.includes(cid)?bf.cats.filter(x=>x!=cid):
 function budToggleAll(){const mainCats=S.cats.filter(c=>!c.parent&&vis(c)&&c.kind!='inc').map(c=>c.id);bf.cats=mainCats.every(id=>bf.cats.includes(id))?[]:mainCats;budRender()}
 function budSave(){const n=(bf.name||'').trim(),a=+bf.amt;if(!n||!(a>0)||!bf.cats.length){toast(t('bReq'));return}const r={name:n,amt:a,acc:bf.acc,cats:bf.cats,per:bf.per},b=S.budgets.find(x=>x.id==bf.id);if(b)Object.assign(b,r);else S.budgets.push(Object.assign({id:uid()},r));save();closeM();go(null,true)}
 
-const HC=['bal','accs','qact','alerts','recent'];
+const HC=['bal','accs','alerts','recent'];
 function hcOrder(){const o=(S.home&&S.home.order)||HC;return o.filter(x=>HC.includes(x)).concat(HC.filter(x=>!o.includes(x)))}
 function hcMove(k,d){const o=hcOrder(),i=o.indexOf(k),j=i+d;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];S.home=Object.assign({off:[]},S.home,{order:o});save();go(null,true)}
 function hcToggle(k){const f=(S.home&&S.home.off)||[];S.home=Object.assign({order:hcOrder()},S.home,{off:f.includes(k)?f.filter(x=>x!=k):f.concat(k)});save();go(null,true)}
@@ -784,7 +582,7 @@ const imgBlock=()=>'<label>'+t('receipt')+'</label>'+(tf.imgData?'<div style="po
 const allTags=()=>{const c={};S.tx.forEach(x=>(x.tags||[]).forEach(g=>c[g]=(c[g]||0)+1));return Object.keys(c).sort((a,b)=>c[b]-c[a])};
 function addTag(g){tf.tags=[...new Set([...(tf.tags||[]),g])];txSheet()}
 const tagBlock=()=>'<label>'+t('tags')+'</label><input value="'+esc((tf.tags||[]).join(' '))+'" oninput="tf.tags=this.value.split(/[\\s,،#]+/).filter(Boolean)">'+(allTags().length?'<div class="chips">'+allTags().slice(0,8).map(g=>'<button onclick="addTag(\''+g+'\')">#'+g+'</button>').join('')+'</div>':'');
-function tagChips(){const l=allTags();return l.length?'<div class="chips"><button class="'+(ftag?'':'on')+'" onclick="ftag=\'\';go(null,true)">'+t('tagAll')+'</button>'+l.map(g=>'<button class="'+(ftag==g?'on':'')+'" onclick="ftag=\''+g+'\';go(null,true)">#'+g+'</button>').join('')+'</div>':''}
+function filterByTag(g){ftag=g;repTab='exp';tab='report';go()}
 
 function forecastCard(){const n=new Date(),d=n.getDate(),dm=new Date(n.getFullYear(),n.getMonth()+1,0).getDate(),m=S.tx.filter(x=>x.type=='exp'&&x.date.slice(0,7)==ym()),fixed=m.filter(x=>x.bill).reduce((a,x)=>a+x.amt,0),vr=m.reduce((a,x)=>a+x.amt,0)-fixed,avg=vr/d,due=S.bills.filter(dueNow).reduce((a,b)=>a+(b.total>0?Math.min(b.amt,rem(b)):b.amt),0),sp=fixed+vr,proj=sp+avg*(dm-d)+due,inc=sum(S.tx.filter(x=>x.date.slice(0,7)==ym()),'inc'),L=(a,v,c)=>'<div class="row" style="margin:4px 0;justify-content:space-between;font-size:13px"><span style="color:var(--mut)">'+a+'</span><b class="'+(c||'')+'">'+fmt(v)+'</b></div>';return '<div class="card"><div class="card-title"><span>'+t('hc_fc')+'</span>'+ico('trending_up','sm-ic')+'</div><div class="big" style="font-size:28px;margin:2px 0;color:var(--md-error)">'+fmt(proj)+'</div><small style="color:var(--mut);display:block;margin-bottom:8px">'+t('fcProj')+'</small>'+L(t('fcSoFar'),sp)+L(t('fcAvg'),avg)+L(t('fcDue'),due)+(inc?L(t('fcLeft'),inc-proj,inc-proj<0?'e':'i'):'')+(inc&&proj>inc?'<div style="margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--md-error-container);color:var(--md-on-error-container);font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px">'+ico('warning','sm-ic')+' '+t('fcWarn')+'</div>':'')+'</div>'}
 
@@ -798,23 +596,14 @@ function heroCard(){
 
   let main='';
   if(heroTab=='bal'){
-    const sr=i>0?Math.round((i-e)/i*100):null;main='<div class="row" style="margin:0;justify-content:space-between;align-items:center"><small>'+t('bal')+' • '+(A?nm(accO(A)):t('allAcc'))+(sr!==null?' • '+t('savRate')+': '+pc(sr):'')+'</small><button class="icon-btn" style="width:30px;height:30px;background:rgba(255,255,255,.18);color:#fff" onclick="balPick()">'+ico('tune','sm-ic')+'</button></div><div class="big">'+fmt(i-e)+'</div><div class="cols"><div>'+t('inc')+'<b>'+fmt(i)+'</b></div><div>'+t('exp')+'<b>'+fmt(e)+'</b></div><div>'+t('curBal')+'<b>'+fmt(cur)+'</b></div></div>';
+    const sr=i>0?Math.round((i-e)/i*100):null;
+    main='<div class="row" style="margin:0;justify-content:space-between;align-items:center"><small>'+t('bal')+' • '+(A?nm(accO(A)):t('allAcc'))+(sr!==null?' • '+t('savRate')+': '+pc(sr):'')+'</small><button class="icon-btn" style="width:30px;height:30px;background:rgba(255,255,255,.18);color:#fff" onclick="balPick()">'+ico('tune','sm-ic')+'</button></div><div class="big">'+fmt(i-e)+'</div><div class="cols"><div>'+t('inc')+'<b>'+fmt(i)+'</b></div><div>'+t('exp')+'<b>'+fmt(e)+'</b></div><div>'+t('curBal')+'<b>'+fmt(cur)+'</b></div></div>';
   }else if(heroTab=='safe'){
     main='<small>'+t('safe')+' ('+dl+' '+t('daysLeft')+')</small><div class="big">'+fmt(sf)+'</div><div class="cols"><div>'+t('perDay')+'<b>'+fmt(Math.max(0,sf)/dl)+'</b></div><div>'+t('sfDue')+'<b>'+fmt(due)+'</b></div><div>'+t('sfGoal')+'<b>'+fmt(gl)+'</b></div></div>';
   }else{
     main='<small>'+t('nw')+'</small><div class="big">'+fmt(nw)+'</div><div class="cols"><div>'+t('nwAcc')+'<b>'+fmt(accTot())+'</b></div><div>'+t('nwLent')+'<b>'+fmt(debtSum('lent'))+'</b></div><div>'+t('nwOwe')+'<b>'+fmt(debtSum('owe')+instRem())+'</b></div></div>';
   }
   return '<div class="hero"><div class="hero-tabs"><button class="'+(heroTab=='bal'?'on':'')+'" onclick="heroTab=\'bal\';go(null,true)">'+t('bal')+'</button><button class="'+(heroTab=='safe'?'on':'')+'" onclick="heroTab=\'safe\';go(null,true)">'+t('safe')+'</button><button class="'+(heroTab=='nw'?'on':'')+'" onclick="heroTab=\'nw\';go(null,true)">'+t('nw')+'</button></div>'+main+'</div>';
-}
-
-function qActionsHTML(){
-  const B=(fn,ic,bg,col,lb)=>'<button class="qa-btn" onclick="'+fn+'"><div class="qa-ic" style="background:'+bg+';color:'+col+'">'+ico(ic,'sm-ic')+'</div><span>'+lb+'</span></button>';
-  return '<div class="qactions">'+
-    B('txFormPreset(\'exp\')','trending_down','var(--md-error-container)','var(--md-on-error-container)',t('expense'))+
-    B('txFormPreset(\'inc\')','trending_up','var(--md-success-container)','var(--md-on-success-container)',t('income'))+
-    B('txFormPreset(\'xf\')','swap_horiz','var(--md-primary-container)','var(--md-on-primary-container)',t('xf'))+
-    B('quickAdd()','bolt','var(--md-warn-container)','var(--md-warn)',t('quick'))+
-  '</div>';
 }
 
 function alertsHTML(){
@@ -837,12 +626,14 @@ function dayLabel(d){
   return d.split('-').reverse().join('/');
 }
 
+/* Home Recent Records: strictly capped at 7 items + "عرض المزيد" button */
 function recentCard(){
   const [wa,wb]=wk();
   const inRng=d=>homeRng=='m'?d.slice(0,7)==ym():homeRng=='w'?(d>=wa&&d<=wb):true;
-  const all=[...S.tx.filter(x=>inRng(x.date)).map(x=>({d:x.date,t:x.type=='inc'?x.amt:-x.amt,h:row(x)})),...(S.xfers||[]).filter(x=>inRng(x.date)).map(x=>({d:x.date,t:0,h:xfRow(x)}))]
-    .sort((a,b)=>b.d.localeCompare(a.d)).slice(0,25);
-  const fChips='<div class="chips" style="margin-bottom:6px">'+[['m',t('thisMonth')],['w',t('thisWeek')],['a',t('all')]].map(x=>'<button class="'+(homeRng==x[0]?'on':'')+'" onclick="homeRng=\''+x[0]+'\';go(null,true)">'+x[1]+'</button>').join('')+'</div>';
+  const full=[...S.tx.filter(x=>inRng(x.date)).map(x=>({d:x.date,t:x.type=='inc'?x.amt:-x.amt,h:row(x)})),...(S.xfers||[]).filter(x=>inRng(x.date)).map(x=>({d:x.date,t:0,h:xfRow(x)}))]
+    .sort((a,b)=>b.d.localeCompare(a.d));
+  const all=full.slice(0,7);
+  const fChips='<div class="chips" style="margin-bottom:4px">'+[['m',t('thisMonth')],['w',t('thisWeek')],['a',t('all')]].map(x=>'<button class="'+(homeRng==x[0]?'on':'')+'" onclick="homeRng=\''+x[0]+'\';go(null,true)">'+x[1]+'</button>').join('')+'</div>';
   if(!all.length)return '<div class="card"><div class="card-title"><span>'+t('recent')+'</span></div>'+fChips+'<div class="empty">'+t('none')+'</div></div>';
   let out='',curD='',grp=[];
   const flush=()=>{
@@ -852,16 +643,59 @@ function recentCard(){
     grp=[];
   };
   all.forEach(x=>{if(x.d!=curD){flush();curD=x.d}grp.push(x)});flush();
-  return '<div class="card"><div class="card-title"><span>'+t('recent')+'</span><button class="sm tonal-btn" onclick="go(\'report\')">'+t('viewAll')+'</button></div>'+fChips+out+'</div>';
+  return '<div class="card"><div class="card-title"><span>'+t('recent')+'</span><button class="sm tonal-btn" onclick="quickAdd()">'+ico('bolt','sm-ic')+' '+t('quick')+'</button></div>'+fChips+out+
+    '<button class="ghost" style="width:100%;margin-top:10px;border-radius:14px" onclick="repTab=\'exp\';go(\'report\')">'+t('viewAll')+(full.length>7?' ('+full.length+')':'')+'</button></div>';
 }
 
 function onbCard(){if(S.tx.length||S.onbDone||(S.accs[0]&&S.accs[0].init>0))return '';return '<div class="onb-card"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>'+t('onbTitle')+'</b><button class="icon-btn" style="width:32px;height:32px;background:transparent" onclick="S.onbDone=1;save();go(null,true)">'+ico('close','sm-ic')+'</button></div><p>'+t('onbDesc')+'</p><div class="row" style="margin:0"><button class="btn" onclick="accForm(\''+(S.accs[0]?.id||'')+'\')">'+ico('account_balance_wallet','sm-ic')+' '+t('onbBal')+'</button><button class="ghost" onclick="S.onbDone=1;save();go(null,true)">'+t('onbSkip')+'</button></div></div>'}
 
 function homeHTML(){
   const off=(S.home&&S.home.off)||[];
-  const F={bal:heroCard,accs:accStripHTML,qact:qActionsHTML,alerts:alertsHTML,recent:recentCard};
-  return '<div class="topbar"><div class="topbar-title"><h1>'+(S.lang=='ar'?'قرشين':'Qirshain')+'</h1></div><div class="topbar-actions"><button class="icon-btn" title="'+t('hideNums')+'" onclick="S.hideNums=!S.hideNums;save();go(null,true)">'+ico(S.hideNums?'visibility_off':'visibility','sm-ic')+'</button><button class="sm tonal-btn" onclick="quickAdd()">'+ico('bolt','sm-ic')+' '+t('quick')+'</button></div></div>'+
+  const F={bal:heroCard,accs:accStripHTML,alerts:alertsHTML,recent:recentCard};
+  return '<div class="topbar"><div class="topbar-title"><h1>'+(S.lang=='ar'?'قرشين':'Qirshain')+'</h1></div><div class="topbar-actions"><button class="icon-btn" title="'+t('hideNums')+'" onclick="S.hideNums=!S.hideNums;save();go(null,true)">'+ico(S.hideNums?'visibility_off':'visibility','sm-ic')+'</button><button class="icon-btn" title="'+t('carTitle')+'" onclick="repTab=\'car\';go(\'report\')">'+ico('directions_car','sm-ic')+'</button></div></div>'+
     onbCard()+hcOrder().filter(k=>!off.includes(k)).map(k=>F[k]()).join('');
+}
+
+/* Drivvo-inspired Vehicle Tracker */
+function carCats(){return S.cats.filter(c=>c.ar=='المركبة'||(c.parent&&cat(c.parent).ar=='المركبة'))}
+function isCarTx(x){const c=cat(x.cat);return c.ar=='المركبة'||(c.parent&&cat(c.parent).ar=='المركبة')||!!x.car}
+function carHTML(){
+  const[a,b]=range(),A=ymd(a),B=ymd(b);
+  const allCar=S.tx.filter(isCarTx),l=allCar.filter(x=>x.date>=A&&x.date<=B);
+  const fuelTx=l.filter(x=>cat(x.cat).ar.includes('بنزين')||(x.car&&x.car.fuel)),fuelTot=fuelTx.reduce((n,x)=>n+x.amt,0);
+  const tot=l.reduce((n,x)=>n+x.amt,0),maintTot=tot-fuelTot;
+  const odos=allCar.filter(x=>x.car&&x.car.odo>0).sort((x,y)=>x.car.odo-y.car.odo);
+  let kmPerL=0,costKm=0;
+  if(odos.length>=2){
+    const dist=odos[odos.length-1].car.odo-odos[0].car.odo;
+    const liters=odos.slice(1).reduce((n,x)=>n+(x.car.liters||0),0);
+    const spanCost=odos.slice(1).reduce((n,x)=>n+x.amt,0);
+    if(dist>0&&liters>0)kmPerL=Math.round(dist/liters*10)/10;
+    if(dist>0)costKm=Math.round(spanCost/dist*100)/100;
+  }
+  const curOdo=odos.length?odos[odos.length-1].car.odo:0,nextOil=(S.car&&S.car.nextOil)||0;
+  return monthPickerHTML()+
+    '<div class="card"><div class="card-title"><span>'+ico('directions_car','sm-ic')+' '+t('carTitle')+'</span><button class="sm tonal-btn" onclick="carTxForm()">'+ico('add','sm-ic')+' '+t('carAdd')+'</button></div>'+
+    '<div class="car-kpis">'+
+      '<div class="car-kpi"><small>'+t('carFuel')+'</small><b class="e">'+fmt(fuelTot)+'</b></div>'+
+      '<div class="car-kpi"><small>'+t('carMaint')+'</small><b class="e">'+fmt(maintTot)+'</b></div>'+
+      '<div class="car-kpi"><small>'+t('carEfficiency')+'</small><b>'+(kmPerL?kmPerL+' '+t('carKmPerL'):'—')+'</b></div>'+
+      '<div class="car-kpi"><small>'+t('carCostKm')+'</small><b>'+(costKm?fmt(costKm):'—')+'</b></div>'+
+    '</div>'+
+    '<div class="row" style="margin:0;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--md-surface-container);border-radius:14px" onclick="carOilForm()"><div style="font-size:12.5px"><b>'+t('carNextOil')+':</b> '+(nextOil?nextOil.toLocaleString('en-US')+' كم':'—')+(curOdo?' • '+t('carOdo')+': '+curOdo.toLocaleString('en-US'):'')+'</div>'+ico('edit','sm-ic')+'</div>'+
+    '</div>'+
+    '<div class="card"><div class="card-title"><span>'+t('txns')+'</span></div>'+(l.length?l.sort((p,q)=>q.date.localeCompare(p.date)).map(row).join(''):'<div class="empty">'+t('carEmpty')+'</div>')+'</div>';
+}
+function carOilForm(){form(t('carNextOil'),[{k:'o',l:t('carNextOil'),t:'number',v:(S.car&&S.car.nextOil)||''}],v=>{S.car=S.car||{};S.car.nextOil=+v.o||0})}
+function carTxForm(){
+  const cs=carCats();if(!cs.length){toast(t('noCats'));return}
+  const fuelCat=cs.find(c=>c.ar.includes('بنزين'))||cs[0];
+  form(t('carAdd'),[{k:'cat',l:t('carType'),v:fuelCat.id,o:cs.map(c=>[c.id,(c.ic||'')+' '+nm(c)])},{k:'amt',l:t('amt'),t:'number'},{k:'odo',l:t('carOdo'),t:'number'},{k:'liters',l:t('carLiters'),t:'number'},{k:'acc',l:t('acc'),v:(S.accs[0]||{}).id,o:S.accs.map(a=>[a.id,nm(a)])},{k:'note',l:t('note')}],v=>{
+    const a=+v.amt;if(!(a>0))return false;
+    const isF=cat(v.cat).ar.includes('بنزين');
+    const r={id:uid(),type:'exp',amt:a,cat:v.cat,acc:v.acc,note:v.note||nm(cat(v.cat)),date:today(),car:{odo:+v.odo||0,liters:+v.liters||0,fuel:isF}};
+    S.tx.push(r);chk(r);negWarn(r.acc);
+  });
 }
 
 /* Jam'iyah (الهكبة) Section */
@@ -1023,8 +857,24 @@ function mSum(k){const m=S.tx.filter(x=>x.date.slice(0,7)==k),by={};m.filter(x=>
 function mClose(){S.months=S.months||{};S.months[ym()]=mSum(ym());save();toast(t('mSaved'));go()}
 function mExport(k){const j=JSON.stringify((S.months||{})[k]||mSum(k),null,1);try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download='qirshain-'+k+'.json';a.click()}catch(e){}try{navigator.clipboard.writeText(j)}catch(e){}toast(t('backed'))}
 const mCard=m=>'<div class="card"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><b>'+m.k+'</b><button class="sm" onclick="mExport(\''+m.k+'\')">JSON ↓</button></div><div class="row" style="margin:8px 0;justify-content:space-between"><span class="i">'+t('inc')+' '+fmt(m.inc)+'</span><span class="e">'+t('exp')+' '+fmt(m.exp)+'</span></div><b style="color:var(--md-'+(m.inc-m.exp<0?'error':'success')+')">'+t('mNet')+' '+fmt(m.inc-m.exp)+'</b>'+m.top.map(x=>'<small style="display:block;color:var(--mut)">'+x[0]+': '+fmt(x[1])+'</small>').join('')+'</div>'
-function destOpts(){return [['',t('noRoute')]].concat(S.accs.filter(a=>a.kind=='credit').map(a=>['acc:'+a.id,t('settleCC')+' '+nm(a)])).concat(S.accs.filter(a=>a.kind=='saving').map(a=>['acc:'+a.id,nm(a)])).concat(S.goals.map(g=>['goal:'+g.id,g.name]))}
-function routeIn(dest,a,note){if(!dest)return null;const [k,id]=dest.split(':'),rt={xf:[]};S.xfers=S.xfers||[];const mk=(to)=>{const x={id:uid(),from:'',to,amt:a,date:today(),note};S.xfers.push(x);rt.xf.push(x.id)};if(k=='acc')mk(id);else if(k=='goal'){const g=S.goals.find(x=>x.id==id);if(!g)return null;g.saved+=a;(g.log=g.log||[]).push({d:today(),a,n:note});rt.g=[id,a];if(g.hold!='0'){const ac=S.accs.find(x=>inSafe(x)&&x.kind!='credit')||S.accs[0];if(ac)mk(ac.id)}}return rt}
+
+/* All user accounts (Salary, Extra, Savings, Credit, Other) + Goals */
+function destOpts(){
+  return [['',t('noRoute')]]
+    .concat(S.accs.map(a=>['acc:'+a.id,({salary:'💼 ',extra:'➕ ',saving:'🏦 ',credit:'💳 '}[a.kind]||'👛 ')+nm(a)]))
+    .concat(S.goals.map(g=>['goal:'+g.id,'🎯 '+g.name]));
+}
+function routeIn(dest,a,note,isOut){
+  if(!dest)return null;
+  const [k,id]=dest.split(':'),rt={xf:[]};S.xfers=S.xfers||[];
+  const mk=(accId)=>{
+    const x=isOut?{id:uid(),from:accId,to:'',amt:a,date:today(),note}:{id:uid(),from:'',to:accId,amt:a,date:today(),note};
+    S.xfers.push(x);rt.xf.push(x.id);
+  };
+  if(k=='acc')mk(id);
+  else if(k=='goal'){const g=S.goals.find(x=>x.id==id);if(!g)return null;g.saved+=a;(g.log=g.log||[]).push({d:today(),a,n:note});rt.g=[id,a];if(g.hold!='0'){const ac=S.accs.find(x=>inSafe(x)&&x.kind!='credit')||S.accs[0];if(ac)mk(ac.id)}}
+  return rt;
+}
 function payApply(p,ty,a){const op=p.recs.filter(r=>r.type==ty&&rr(r)>0),tot=op.reduce((n,r)=>n+rr(r),0);if(!tot)return {err:'noOpen'};if(a>tot+1e-9)return {err:'tooMuch'};let left=a;const al=[];op.forEach(r=>{const x=Math.min(left,rr(r));if(x>0){r.paid+=x;left-=x;al.push([r.id,x])}});return {al}}
 function payRevert(p,e,keep){const ty=e.k=='recv'?'lent':'owe';if(e.al)e.al.forEach(([rid,x])=>{const r=p.recs.find(y=>y.id==rid);if(r)r.paid=Math.max(0,r.paid-x)});else{let left=e.a;[...p.recs].reverse().filter(r=>r.type==ty).forEach(r=>{const z=Math.min(left,r.paid);if(z>0){r.paid-=z;left-=z}})}
 if(!keep&&e.rt){(e.rt.xf||[]).forEach(id=>{S.xfers=S.xfers.filter(x=>x.id!=id)});if(e.rt.g){const g=S.goals.find(x=>x.id==e.rt.g[0]);if(g){g.saved=Math.max(0,g.saved-e.rt.g[1]);(g.log=g.log||[]).push({d:today(),a:-e.rt.g[1],n:p.name})}}}}
@@ -1063,8 +913,8 @@ function form(title,fields,cb,extra){
 }
 let tf={};
 const esc=v=>String(v||'').replace(/"/g,'&quot;');
-function txFormPreset(ty){if(!S.cats.some(vis)){toast(t('noCats'));tab='more';sv='cats';go();return}tf={type:ty,date:today(),cat:'',acc:sa||(S.accs[0]||{}).id,note:'',amt:''};tf._x=null;txSheet();setTimeout(()=>{try{$('txAmt').focus()}catch(e){}},60)}
-function txForm(x){if(!x&&!S.cats.some(vis)){toast(t('noCats'));tab='more';sv='cats';go();return}tf=x?Object.assign({},x):{type:'exp',date:today(),cat:'',acc:sa||(S.accs[0]||{}).id,note:'',amt:''};tf._x=x||null;txSheet();if(!x)setTimeout(()=>{try{$('txAmt').focus()}catch(e){}},60)}
+function txFormPreset(ty){if(!S.cats.some(vis)){toast(t('noCats'));tab='more';sv='cats';go();return}tf={type:ty,date:today(),cat:'',acc:sa||(S.accs[0]||{}).id,note:'',amt:'',loan:'0',pid:'',pname:''};tf._x=null;txSheet();setTimeout(()=>{try{$('txAmt').focus()}catch(e){}},60)}
+function txForm(x){if(!x&&!S.cats.some(vis)){toast(t('noCats'));tab='more';sv='cats';go();return}tf=x?Object.assign({loan:'0',pid:'',pname:''},x):{type:'exp',date:today(),cat:'',acc:sa||(S.accs[0]||{}).id,note:'',amt:'',loan:'0',pid:'',pname:''};tf._x=x||null;txSheet();if(!x)setTimeout(()=>{try{$('txAmt').focus()}catch(e){}},60)}
 function addAmt(v){const cur=evalAmt(tf.amt)||0;tf.amt=String(cur+v);const el=$('txAmt');if(el)el.value=tf.amt}
 function insOp(id,op){const el=$(id);if(!el)return;el.value=(el.value||'')+op;if(id=='txAmt')tf.amt=el.value;el.focus()}
 function calcIn(id){const el=$(id);if(!el)return;const r=evalAmt(el.value);if(r>0){el.value=String(r);if(id=='txAmt')tf.amt=el.value}}
@@ -1073,11 +923,7 @@ function topNotesHTML(){
   const l=Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,6);
   return l.length?'<div class="chips" style="margin:-2px 0 8px">'+l.map(n=>'<button type="button" onclick="tf.note=\''+esc(n).replace(/'/g,"\\'")+'\';if($(\'txNote\'))$(\'txNote\').value=tf.note">'+n+'</button>').join('')+'</div>':'';
 }
-function txDup(){
-  if(!tf._x)return;
-  const r=Object.assign({},tf._x,{id:uid(),date:today()});
-  S.tx.push(r);chk(r);negWarn(r.acc);save();closeM();go(null,true);toast(t('dup')+' ✓');
-}
+function txDup(){if(!tf._x)return;const r=Object.assign({},tf._x,{id:uid(),date:today()});S.tx.push(r);chk(r);negWarn(r.acc);save();closeM();go(null,true);toast(t('dup')+' ✓')}
 function topCatsFor(ty){
   const cnt={};S.tx.forEach(x=>cnt[x.cat]=(cnt[x.cat]||0)+1);
   return S.cats.filter(c=>vis(c)&&(ty=='inc'?c.kind=='inc'||cat(c.parent).kind=='inc':c.kind!='inc'&&cat(c.parent).kind!='inc')&&(c.parent||!S.cats.some(y=>y.parent==c.id)))
@@ -1086,16 +932,51 @@ function topCatsFor(ty){
 function txSheet(){
   const xf=tf.type=='xf';if(xf&&(!tf.to||tf.to==tf.acc))tf.to=(S.accs.find(a=>a.id!=tf.acc)||{}).id;
   const c=tf.cat?cat(tf.cat):null,tc=xf?[]:topCatsFor(tf.type);
+  const ppl=S.people||[];
+  const loanHTML=(!xf&&!tf._x)?'<label>'+t('isLoan')+'</label><select onchange="tf.loan=this.value;txSheet()"><option value="0">'+t('no')+'</option><option value="1"'+(tf.loan=='1'?' selected':'')+'>'+(tf.type=='inc'?t('loanOwe'):t('loanLent'))+'</option></select>'+
+    (tf.loan=='1'?'<label>'+t('beneficiary')+'</label><select onchange="tf.pid=this.value;txSheet()"><option value="_new">'+t('newPerson')+'</option>'+ppl.map(p=>'<option value="'+p.id+'"'+(tf.pid==p.id?' selected':'')+'>'+p.name+'</option>').join('')+'</select>'+
+    ((!tf.pid||tf.pid=='_new')?'<input placeholder="'+t('enterPersonName')+'" value="'+esc(tf.pname)+'" oninput="tf.pname=this.value">':''):''):'';
+
   $('M').innerHTML='<div class="sheet"><div class="sheet-handle"></div><h3>'+(tf._x?t('edit'):t('add'))+'</h3><div class="seg"><button class="'+(tf.type=='exp'?'on':'')+'" onclick="if(tf.type!=\'exp\'){tf.type=\'exp\';tf.cat=\'\'}txSheet()">'+t('expense')+'</button><button class="'+(tf.type=='inc'?'on':'')+'" onclick="if(tf.type!=\'inc\'){tf.type=\'inc\';tf.cat=\'\'}txSheet()">'+t('income')+'</button>'+(tf._x?'':'<button class="'+(xf?'on':'')+'" onclick="tf.type=\'xf\';tf.cat=\'\';txSheet()">'+t('xf')+'</button>')+'</div><label>'+t('amt')+'</label><input id="txAmt" type="text" inputmode="decimal" style="font-size:22px;font-weight:800" value="'+esc(tf.amt)+'" oninput="tf.amt=this.value"><div class="math-bar"><button type="button" onclick="insOp(\'txAmt\',\'+\')">+</button><button type="button" onclick="insOp(\'txAmt\',\'-\')">−</button><button type="button" onclick="insOp(\'txAmt\',\'*\')">×</button><button type="button" onclick="insOp(\'txAmt\',\'/\')">÷</button><button type="button" class="eq" onclick="calcIn(\'txAmt\')">=</button></div><div class="q-chips"><button type="button" onclick="addAmt(10)">+10</button><button type="button" onclick="addAmt(50)">+50</button><button type="button" onclick="addAmt(100)">+100</button><button type="button" onclick="addAmt(500)">+500</button></div>'+
   (xf?'':'<label>'+t('cat')+(c?' — <b>'+nm(c)+'</b>':'')+'</label><div class="cat-grid">'+tc.map(x=>'<button type="button" class="cat-tile'+(tf.cat==x.id?' on':'')+'" onclick="tf.cat=\''+x.id+'\';txSheet()">'+cic(x)+'<span>'+nm(x)+'</span></button>').join('')+'<button type="button" class="cat-tile" onclick="pickCat(\'\')"><div class="ic">'+ico('category','sm-ic')+'</div><span>'+t('moreCats')+'</span></button></div>')+
+  loanHTML+
   '<label>'+(xf?t('xfFrom'):t('acc'))+'</label><select onchange="tf.acc=this.value;txSheet()">'+S.accs.map(a=>'<option value="'+a.id+'"'+(a.id==tf.acc?' selected':'')+'>'+nm(a)+'</option>').join('')+'</select>'+(xf?'<label>'+t('xfTo')+'</label><select onchange="tf.to=this.value;txSheet()">'+S.accs.map(a=>'<option value="'+a.id+'"'+(a.id==tf.to?' selected':'')+'>'+nm(a)+'</option>').join('')+'</select>':'')+(xf&&accO(tf.acc).kind=='credit'?'<small style="color:var(--mut);display:block;margin-bottom:6px">'+t('ccDraw')+'</small>':'')+(xf&&accO(tf.to).kind=='credit'?'<small style="color:var(--mut);display:block;margin-bottom:6px">'+t('ccPay')+'</small>':'')+'<label>'+t('note')+'</label><input id="txNote" value="'+esc(tf.note)+'" oninput="tf.note=this.value">'+topNotesHTML()+(xf?'':tagBlock()+imgBlock())+'<label>'+t('date')+'</label><input type="date" value="'+tf.date+'" onchange="tf.date=this.value"><div class="row"><button class="btn" onclick="txSave()">'+t('save')+'</button>'+(tf._x?'<button class="ghost" onclick="txDup()">'+t('dup')+'</button><button class="ghost" style="color:var(--md-error)" onclick="txDel()">'+t('del')+'</button>':'')+'<button class="ghost" onclick="closeM()">'+t('cancel')+'</button></div></div>';
   $('M').className='show';
 }
 function pickCat(gid){const ar=S.lang=='ar'?'chevron_left':'chevron_right';if(!gid){const g=S.cats.filter(c=>!c.parent&&vis(c)&&(tf.type=='inc'?c.kind=='inc':c.kind!='inc'));$('M').innerHTML='<div class="sheet"><div class="sheet-handle"></div><h3>'+t('cats')+'</h3>'+(g.length?g.map(c=>'<div class="item" onclick="pickCat(\''+c.id+'\')">'+cic(c)+'<div class="grow"><b>'+nm(c)+'</b><small>'+S.cats.filter(x=>x.parent==c.id&&vis(x)).length+' '+t('subCats')+'</small></div>'+ico(ar)+'</div>').join(''):'<div class="empty">'+t('noCats')+'</div>')+'<div class="row"><button class="ghost" onclick="txSheet()">'+t('cancel')+'</button></div></div>';return}
 const c=cat(gid),sb=S.cats.filter(x=>x.parent==gid&&vis(x));if(!sb.length){tf.cat=gid;txSheet();return}$('M').innerHTML='<div class="sheet"><div class="sheet-handle"></div><div class="row" style="margin:0 0 8px;align-items:center"><button class="icon-btn" onclick="pickCat(\'\')">'+ico(S.lang=='ar'?'arrow_forward':'arrow_back')+'</button>'+cic(c)+'<h3 style="margin:0">'+nm(c)+'</h3></div><div class="item" onclick="tf.cat=\''+gid+'\';txSheet()">'+cic(c)+'<div class="grow"><b>'+nm(c)+'</b><small>'+t('generalIn')+'</small></div></div>'+sb.map(x=>'<div class="item" onclick="tf.cat=\''+x.id+'\';txSheet()">'+cic(x)+'<div class="grow"><b>'+nm(x)+'</b></div></div>').join('')+'</div>'}
-function txSave(){const a=evalAmt(tf.amt);if(tf.type=='xf'){if(!(a>0)){toast(t('amt'));return}if(!tf.to||tf.to==tf.acc){toast(t('xfSame'));return}(S.xfers=S.xfers||[]).push({id:uid(),from:tf.acc,to:tf.to,amt:a,date:tf.date||today(),note:(tf.note||'').trim()});negWarn(tf.acc);save();closeM();go(null,true);return}if(!(a>0)){toast(t('amt'));return}if(!tf.cat){toast(t('pick'));return}const r={id:tf._x?tf._x.id:uid(),type:tf.type,amt:a,cat:tf.cat,acc:tf.acc,note:(tf.note||'').trim(),date:tf.date||today(),tags:tf.tags||[],img:tf.imgData?1:(tf.rm?0:((tf._x&&tf._x.img)||0))};if(tf.imgData)imgPut(r.id,tf.imgData);else if(tf.rm)imgDel(r.id);if(tf._x)Object.assign(tf._x,r);else S.tx.push(r);chk(r);negWarn(r.acc);save();closeM();go(null,true)}
+
+function txSave(){
+  const a=evalAmt(tf.amt);
+  if(tf.type=='xf'){if(!(a>0)){toast(t('amt'));return}if(!tf.to||tf.to==tf.acc){toast(t('xfSame'));return}(S.xfers=S.xfers||[]).push({id:uid(),from:tf.acc,to:tf.to,amt:a,date:tf.date||today(),note:(tf.note||'').trim()});negWarn(tf.acc);save();closeM();go(null,true);return}
+  if(!(a>0)){toast(t('amt'));return}
+  if(!tf.cat){toast(t('pick'));return}
+  if(tf.loan=='1'&&!tf._x){
+    S.people=S.people||[];
+    let p=(tf.pid&&tf.pid!='_new')?S.people.find(x=>x.id==tf.pid):null;
+    if(!p){
+      const nmP=(tf.pname||'').trim();if(!nmP){toast(t('enterPersonName'));return}
+      p=S.people.find(x=>x.name==nmP);
+      if(!p){p={id:uid(),name:nmP,phone:'',recs:[]};S.people.push(p)}
+    }
+    const dType=tf.type=='inc'?'owe':'lent',rid=uid(),dt=tf.date||today(),nt=(tf.note||'').trim();
+    p.recs.push({id:rid,type:dType,amt:a,paid:0,date:dt,note:nt,due:''});
+    (p.log=p.log||[]).push({id:uid(),d:dt,k:dType,a,n:nt,rid});
+    if(!tf.note)tf.note=p.name;
+  }
+  const r={id:tf._x?tf._x.id:uid(),type:tf.type,amt:a,cat:tf.cat,acc:tf.acc,note:(tf.note||'').trim(),date:tf.date||today(),tags:tf.tags||[],img:tf.imgData?1:(tf.rm?0:((tf._x&&tf._x.img)||0))};
+  if(tf.imgData)imgPut(r.id,tf.imgData);else if(tf.rm)imgDel(r.id);
+  if(tf._x)Object.assign(tf._x,r);else S.tx.push(r);
+  chk(r);negWarn(r.acc);save();closeM();go(null,true);
+}
 function txDel(){const id=tf._x.id;delU(()=>{S.tx=S.tx.filter(y=>y.id!=id)})}
-const row=x=>{const c=cat(x.cat);return '<div class="item '+(x.type=='exp'?'tx-exp':'tx-inc')+'" onclick="txForm(S.tx.find(y=>y.id==\''+x.id+'\'))">'+cic(c)+'<div class="grow"><b>'+(x.note||nm(c))+'</b><small>'+(c.parent?nm(cat(c.parent))+' › ':'')+nm(c)+' • '+nm(accO(x.acc))+(x.img?' • 📷':'')+(x.tags&&x.tags.length?' • '+x.tags.map(g=>'#'+g).join(' '):'')+'</small></div><span class="'+(x.type=='exp'?'e':'i')+'">'+fmt(x.type=='exp'?-x.amt:x.amt,1)+'</span></div>'};
+
+/* Transaction Row with Wallet-App style Tag Pills */
+const row=x=>{
+  const c=cat(x.cat);
+  const tgs=(x.tags&&x.tags.length)?'<div class="tag-row">'+x.tags.map(g=>'<span class="tag-pill" onclick="event.stopPropagation();filterByTag(\''+esc(g).replace(/'/g,"\\'")+'\')">'+g+'</span>').join('')+'</div>':'';
+  return '<div class="item '+(x.type=='exp'?'tx-exp':'tx-inc')+'" onclick="txForm(S.tx.find(y=>y.id==\''+x.id+'\'))">'+cic(c)+'<div class="grow"><b>'+(x.note||nm(c))+'</b><small>'+(c.parent?nm(cat(c.parent))+' › ':'')+nm(c)+' • '+nm(accO(x.acc))+(x.img?' • 📷':'')+'</small>'+tgs+'</div><span class="'+(x.type=='exp'?'e':'i')+'">'+fmt(x.type=='exp'?-x.amt:x.amt,1)+'</span></div>';
+};
 const sum=(a,ty)=>a.filter(x=>x.type==ty).reduce((s,x)=>s+x.amt,0);
 const rem=b=>Math.max(0,b.total-S.tx.filter(x=>x.bill==b.id).reduce((s,x)=>s+x.amt,0));
 const done=b=>b.total>0&&rem(b)<=0;
@@ -1141,8 +1022,6 @@ let pq='',pf='all';
 function ensureLog(p){p.log=p.log||[];p.log.forEach(x=>{x.id=x.id||uid();if((x.k=='lent'||x.k=='owe')&&!x.rid){const r=p.recs.find(y=>y.type==x.k&&y.amt==x.a&&y.date==x.d&&!p.log.some(z=>z.rid==y.id));if(r)x.rid=r.id}});p.recs.forEach(r=>{if(!p.log.some(x=>x.rid==r.id))p.log.push({id:uid(),d:r.date,k:r.type,a:r.amt,n:r.note||'',rid:r.id})})}
 function logDel(pid,eid){const p=S.people.find(x=>x.id==pid),e=p.log.find(x=>x.id==eid);delU(()=>{payRevert(p,e);p.log=p.log.filter(x=>x!=e)});personSheet(pid)}
 const C=(f,...a)=>f+"('"+a.join("','")+"')";
-
-/* Redesigned mvCard: clean ledger entry without crossing out earlier individual loans */
 function mvCard(p,x){
   const loan=x.k=='lent'||x.k=='owe',r=loan?p.recs.find(y=>y.id==x.rid):null,c=loan?'#BA1A1A':'#0F7B4D',out=x.k=='lent'||x.k=='paid',me=t('me'),i=p.id,
   sm=(n2,col)=>'<div style="text-align:center;font-size:10px"><div class="ic" style="background:'+col+'22;color:'+col+';border-radius:50%;margin:0 auto 2px;font-weight:700;width:30px;height:30px;font-size:13px">'+(n2[0]||'?')+'</div>'+n2.slice(0,7)+'</div>',
@@ -1150,8 +1029,6 @@ function mvCard(p,x){
   const acts=loan?b(C('recDel',i,x.rid),'delete')+b(C('recEdit',i,x.rid),'edit'):b(C('logDel',i,x.id),'delete')+b(C('logEdit',i,x.id),'edit');
   return '<div style="background:'+c+'12;border-radius:16px;padding:10px 12px;margin:6px 0"><div class="row" style="margin:0;justify-content:space-between;align-items:center"><div style="display:flex;gap:6px;align-items:center">'+sm(out?me:p.name,c)+'<span style="color:'+c+'">'+(S.lang=='ar'?'←':'→')+'</span>'+sm(out?p.name:me,c)+'</div><span style="background:'+c+'22;border-radius:10px;padding:5px 9px;font-weight:700;color:'+c+';white-space:nowrap;font-size:14px">'+fmt(x.a)+' '+(out?'↗':'↙')+'</span></div><div style="margin:6px 0 2px;font-size:13px"><b>'+(x.n||t('lg_'+x.k))+'</b></div>'+(r&&r.due?dueBadge(r):'')+'<div class="row" style="margin:8px 0 0;align-items:center;gap:6px">'+acts+'</div></div>';
 }
-
-/* Redesigned personSheet: Total summary card at top + Deduct from total button */
 function personSheet(id){
   const p=S.people.find(x=>x.id==id);if(!p)return;
   ensureLog(p);
@@ -1168,9 +1045,28 @@ function personSheet(id){
 function recEdit(pid,rid){const p=S.people.find(x=>x.id==pid),r=p.recs.find(x=>x.id==rid);form(t('edit'),[{k:'amt',l:t('amt'),t:'number',v:r.amt},{k:'date',l:t('date'),t:'date',v:r.date},{k:'due',l:t('dDate'),t:'date',v:r.due||''},{k:'note',l:t('note'),v:r.note||''}],v=>{if(!(+v.amt>0))return false;if(+v.amt<r.paid){toast(t('lessPaid')+' ('+fmt(r.paid)+')');return false}r.amt=+v.amt;r.date=v.date||r.date;r.due=v.due||'';r.note=v.note;const e=(p.log||[]).find(x=>x.rid==rid);if(e){e.a=r.amt;e.d=r.date;e.n=r.note}setTimeout(()=>personSheet(pid),0)})}
 function recDel(pid,rid){delU(()=>{const p=S.people.find(x=>x.id==pid);p.recs=p.recs.filter(x=>x.id!=rid);p.log=(p.log||[]).filter(x=>x.rid!=rid&&!(x.al&&x.al.length&&x.al.every(z=>z[0]==rid)))});personSheet(pid)}
 function remind(id){const p=S.people.find(x=>x.id==id),n=pNet(p);const m=S.lang=='ar'?'السلام عليكم '+p.name+'، تذكير لطيف بخصوص مبلغ '+fmtTxt(n)+' المستحق لي. إذا تيسّر لك السداد أكون شاكراً 🌹':'Hi '+p.name+', a friendly reminder about the '+fmtTxt(n)+' you owe me. Thank you! 🌹';const ph=(p.phone||'').replace(/\D/g,'');window.open('https://wa.me/'+ph+'?text='+encodeURIComponent(m),'_blank')}
-function recForm(pid,defK){const p=S.people.find(x=>x.id==pid);form(t('addRec'),[{k:'k',l:t('type'),v:defK||'lent',o:['lent','owe','recv','paid'].map(k=>[k,t('lg_'+k)])},{k:'amt',l:t('amt'),t:'number'},{k:'date',l:t('date'),t:'date',v:today()},{k:'note',l:t('note')},{k:'due',l:t('dDate'),t:'date'},{k:'dest',l:t('routeTo'),o:destOpts()}],v=>{const a=+v.amt;if(!(a>0))return false;const d=v.date||today(),en={id:uid(),d,k:v.k,a,n:v.note};if(v.k=='lent'||v.k=='owe'){en.rid=uid();p.recs.push({id:en.rid,type:v.k,amt:a,paid:0,date:d,note:v.note,due:v.due||''})}else{const q=payApply(p,v.k=='recv'?'lent':'owe',a);if(q.err){toast(t(q.err));return false}en.al=q.al;if(v.k=='recv')en.rt=routeIn(v.dest,a,p.name)}(p.log=p.log||[]).push(en);setTimeout(()=>personSheet(pid),0)})}
+function recForm(pid,defK){
+  const p=S.people.find(x=>x.id==pid);
+  form(t('addRec'),[{k:'k',l:t('type'),v:defK||'lent',o:['lent','owe','recv','paid'].map(k=>[k,t('lg_'+k)])},{k:'amt',l:t('amt'),t:'number'},{k:'date',l:t('date'),t:'date',v:today()},{k:'note',l:t('note')},{k:'due',l:t('dDate'),t:'date'},{k:'dest',l:t('routeTo'),o:destOpts()}],v=>{
+    const a=+v.amt;if(!(a>0))return false;
+    const d=v.date||today(),en={id:uid(),d,k:v.k,a,n:v.note};
+    if(v.k=='lent'||v.k=='owe'){
+      en.rid=uid();
+      p.recs.push({id:en.rid,type:v.k,amt:a,paid:0,date:d,note:v.note,due:v.due||''});
+      if(v.dest)en.rt=routeIn(v.dest,a,p.name,v.k=='lent');
+    }else{
+      const q=payApply(p,v.k=='recv'?'lent':'owe',a);
+      if(q.err){toast(t(q.err));return false}
+      en.al=q.al;
+      if(v.dest)en.rt=routeIn(v.dest,a,p.name,v.k=='paid');
+    }
+    (p.log=p.log||[]).push(en);
+    setTimeout(()=>personSheet(pid),0);
+  });
+}
 function personForm(){form(t('addPerson'),[{k:'name',l:t('who')},{k:'phone',l:t('phone'),t:'tel'},{k:'type',l:t('type'),v:'lent',o:[['lent',t('lent')],['owe',t('owe')]]},{k:'amt',l:t('amt'),t:'number'},{k:'note',l:t('note')},{k:'due',l:t('dDate'),t:'date'}],v=>{if(!v.name||!(+v.amt>0))return false;let p=S.people.find(x=>x.name==v.name);if(!p){p={id:uid(),name:v.name,phone:v.phone,recs:[]};S.people.push(p)}const rid=uid();p.recs.push({id:rid,type:v.type,amt:+v.amt,paid:0,date:today(),note:v.note,due:v.due||''});(p.log=p.log||[]).push({id:uid(),d:today(),k:v.type,a:+v.amt,n:v.note,rid})})}
 function personEdit(id){const p=S.people.find(x=>x.id==id);form(t('edit'),[{k:'name',l:t('who'),v:p.name},{k:'phone',l:t('phone'),t:'tel',v:p.phone||''}],v=>{if(!v.name)return false;p.name=v.name;p.phone=v.phone},()=>{S.people=S.people.filter(x=>x.id!=id)})}
+function debtPay(pid,rid){const p=S.people.find(x=>x.id==pid),d=p.recs.find(x=>x.id==rid);form(t(d.type=='owe'?'payDebt':'collect'),[{k:'a',l:t('amt'),t:'number',v:rr(d)},{k:'dest',l:t('routeTo'),o:destOpts()}],v=>{if(!(+v.a>0))return false;const q2=Math.min(+v.a,rr(d));d.paid+=q2;const rt=v.dest?routeIn(v.dest,q2,p.name,d.type=='owe'):null;(p.log=p.log||[]).push({id:uid(),d:today(),k:d.type=='owe'?'paid':'recv',a:q2,n:'',al:[[rid,q2]],rt});setTimeout(()=>personSheet(pid),0)})}
 function goalForm(id){const g=S.goals.find(x=>x.id==id)||{};form(id?t('edit'):t('addGoal'),[{k:'name',l:t('name'),v:g.name},{k:'target',l:t('target'),t:'number',v:g.target},{k:'saved',l:t('saved'),t:'number',v:g.saved||0},{k:'due',l:t('gDue'),t:'date',v:g.due||''},{k:'hold',l:t('gHold'),v:g.hold||'1',o:[['1',t('gHold1')],['0',t('gHold0')]]}],v=>{if(!v.name||!(+v.target>0))return false;const n=+v.saved||0;if(id){const df=n-g.saved;if(df)(g.log=g.log||[]).push({d:today(),a:df});Object.assign(g,{name:v.name,target:+v.target,saved:n,due:v.due,hold:v.hold});setTimeout(()=>goalSheet(id),0)}else S.goals.push({id:uid(),name:v.name,target:+v.target,saved:n,due:v.due,hold:v.hold,log:n?[{d:today(),a:n}]:[]})},id?()=>{S.goals=S.goals.filter(x=>x.id!=id)}:null)}
 function deposit(id,sg){const g=S.goals.find(x=>x.id==id);form(t(sg<0?'withdraw':'deposit'),[{k:'a',l:t('amt'),t:'number'}],v=>{const a=+v.a*(sg<0?-1:1);if(!(+v.a>0)||g.saved+a<0)return false;g.saved+=a;(g.log=g.log||[]).push({d:today(),a});setTimeout(()=>goalSheet(id),0)})}
 function goalSheet(id){const g=S.goals.find(x=>x.id==id);if(!g)return;const p=Math.min(100,Math.round(g.saved/g.target*100));$('M').innerHTML='<div class="sheet"><div class="sheet-handle"></div><div class="row" style="margin:0;justify-content:space-between;align-items:center"><h3 style="margin:0">'+g.name+'</h3><button class="sm" onclick="goalForm(\''+id+'\')">'+t('edit')+'</button></div><div class="big" style="font-size:26px;margin:8px 0 0;color:var(--md-success)">'+fmt(g.saved)+'</div><small style="color:var(--mut)">'+t('target')+': '+fmt(g.target)+' • '+t('left')+': '+fmt(Math.max(0,g.target-g.saved))+' • '+pc(p)+'</small><div class="prog"><i style="width:'+p+'%"></i></div><div class="row"><button class="btn" onclick="deposit(\''+id+'\',1)">+ '+t('deposit')+'</button><button class="ghost" onclick="deposit(\''+id+'\',-1)">− '+t('withdraw')+'</button></div><h3 style="font-size:14px;color:var(--mut)">'+t('hist')+'</h3>'+((g.log||[]).length?g.log.map((x,i)=>[x,i]).reverse().slice(0,20).map(([x,i])=>'<div class="item" onclick="goalLogEdit(\''+id+'\','+i+')"><div class="grow"><small>'+x.d+(x.n?' • '+x.n:'')+'</small></div><b class="'+(x.a>=0?'i':'e')+'">'+fmt(x.a,1)+'</b></div>').join(''):'<div class="empty">—</div>')+'<div class="row"><button class="ghost" onclick="closeM()">'+t('cancel')+'</button></div></div>';$('M').className='show'}
@@ -1202,21 +1098,26 @@ function go(x,keepScroll,focusId){
   if(tab=='home')h=homeHTML();
   if(tab=='report'){
     const[a,b]=range(),A=ymd(a),B=ymd(b);
-    let l=S.tx.filter(x=>x.type=='exp'&&x.date>=A&&x.date<=B&&fin(x.cat)&&accMatch(x.acc)&&(!q||(x.note||'').includes(q)||x.amt==+q||nm(cat(x.cat)).includes(q))&&(!ftag||(x.tags||[]).includes(ftag)));
+    let l=S.tx.filter(x=>(ftag?(x.tags||[]).includes(ftag):(x.type=='exp'&&x.date>=A&&x.date<=B&&fin(x.cat)&&accMatch(x.acc)&&(!q||(x.note||'').includes(q)||x.amt==+q||nm(cat(x.cat)).includes(q)))));
     const tot=l.reduce((s,x)=>s+x.amt,0);
     h='<div class="topbar"><div class="topbar-title"><h1>'+t('weekly')+'</h1></div></div>';
-    h+='<div class="seg"><button class="'+(repTab=='exp'?'on':'')+'" onclick="repTab=\'exp\';go(null,true)">'+t('rTab1')+'</button><button class="'+(repTab=='ins'?'on':'')+'" onclick="repTab=\'ins\';go(null,true)">'+t('rTab2')+'</button></div>';
+    h+='<div class="seg"><button class="'+(repTab=='exp'?'on':'')+'" onclick="repTab=\'exp\';go(null,true)">'+t('rTab1')+'</button><button class="'+(repTab=='ins'?'on':'')+'" onclick="repTab=\'ins\';go(null,true)">'+t('rTab2')+'</button><button class="'+(repTab=='car'?'on':'')+'" onclick="repTab=\'car\';go(null,true)">'+t('rTab3')+'</button></div>';
     if(repTab=='ins'){
       h+=forecastCard()+trendHTML()+nwCard()+safeCard();
+    }else if(repTab=='car'){
+      h+=carHTML();
     }else{
-      h+='<div class="seg"><button class="'+(rng=='week'?'on':'')+'" onclick="rng=\'week\';off=0;go(null,true)">'+t('week')+'</button><button class="'+(rng=='month'?'on':'')+'" onclick="rng=\'month\';off=0;go(null,true)">'+t('month')+'</button></div>';
-      h+=monthPickerHTML();
-      h+='<div class="chips"><button class="'+(!faccs.length?'on':'')+'" onclick="faccs=[];go(null,true)">'+t('allAcc')+'</button>'+S.accs.map(ac=>'<button class="'+(faccs.includes(ac.id)?'on':'')+'" onclick="togFAcc(\''+ac.id+'\')">'+nm(ac)+'</button>').join('')+'</div>';
-      h+=tagChips();
-      h+='<input id="r_srch" placeholder="'+t('search')+'" value="'+esc(q)+'" oninput="q=this.value;go(null,true,\'r_srch\')">';
-      h+='<div class="chips"><button class="'+(fcat=='all'?'on':'')+'" onclick="fcat=\'all\';go(null,true)">'+t('all')+'</button>'+S.cats.filter(c=>!c.parent&&vis(c)&&c.kind!='inc').map(c=>'<button class="'+(fcat==c.id?'on':'')+'" onclick="fcat=\''+c.id+'\';go(null,true)">'+c.ic+' '+nm(c)+'</button>').join('')+'</div>';
+      if(ftag){
+        h+='<div class="alert-pill" style="background:var(--md-primary-container);color:var(--md-on-primary-container)" onclick="ftag=\'\';go(null,true)"><span class="grow">'+t('tagFilter')+': <b>#'+ftag+'</b></span>'+ico('close','sm-ic')+'</div>';
+      }else{
+        h+='<div class="seg"><button class="'+(rng=='week'?'on':'')+'" onclick="rng=\'week\';off=0;go(null,true)">'+t('week')+'</button><button class="'+(rng=='month'?'on':'')+'" onclick="rng=\'month\';off=0;go(null,true)">'+t('month')+'</button></div>';
+        h+=monthPickerHTML();
+        h+='<div class="chips"><button class="'+(!faccs.length?'on':'')+'" onclick="faccs=[];go(null,true)">'+t('allAcc')+'</button>'+S.accs.map(ac=>'<button class="'+(faccs.includes(ac.id)?'on':'')+'" onclick="togFAcc(\''+ac.id+'\')">'+nm(ac)+'</button>').join('')+'</div>';
+        h+='<input id="r_srch" placeholder="'+t('search')+'" value="'+esc(q)+'" oninput="q=this.value;go(null,true,\'r_srch\')">';
+        h+='<div class="chips"><button class="'+(fcat=='all'?'on':'')+'" onclick="fcat=\'all\';go(null,true)">'+t('all')+'</button>'+S.cats.filter(c=>!c.parent&&vis(c)&&c.kind!='inc').map(c=>'<button class="'+(fcat==c.id?'on':'')+'" onclick="fcat=\''+c.id+'\';go(null,true)">'+c.ic+' '+nm(c)+'</button>').join('')+'</div>';
+      }
       h+='<div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin:0 0 8px"><button class="icon-btn" onclick="off--;go(null,true)">'+ico(S.lang=='ar'?'chevron_right':'chevron_left')+'</button><small style="font-weight:700;color:var(--mut)">'+A+' ← '+B+'</small><button class="icon-btn" onclick="off++;go(null,true)">'+ico(S.lang=='ar'?'chevron_left':'chevron_right')+'</button></div><small style="color:var(--mut)">'+t('total')+'</small><div class="big" style="color:var(--md-error);font-size:30px;margin:2px 0">'+fmt(tot)+'</div>'+cmp(a,tot);
-      if(rng=='week'){const d=[];for(let k=0;k<7;k++){const dt=ymd(new Date(a.getFullYear(),a.getMonth(),a.getDate()+k));d.push([dt.slice(8),l.filter(x=>x.date==dt).reduce((s,x)=>s+x.amt,0)])}const mx=Math.max(...d.map(x=>x[1]),1);h+='<div class="bars">'+d.map(x=>'<div><i style="height:'+Math.round(x[1]/mx*84)+'px"></i>'+x[0]+'</div>').join('')+'</div>'}
+      if(rng=='week'&&!ftag){const d=[];for(let k=0;k<7;k++){const dt=ymd(new Date(a.getFullYear(),a.getMonth(),a.getDate()+k));d.push([dt.slice(8),l.filter(x=>x.date==dt).reduce((s,x)=>s+x.amt,0)])}const mx=Math.max(...d.map(x=>x[1]),1);h+='<div class="bars">'+d.map(x=>'<div><i style="height:'+Math.round(x[1]/mx*84)+'px"></i>'+x[0]+'</div>').join('')+'</div>'}
       h+='</div>';
       const by={};l.forEach(x=>by[x.cat]=(by[x.cat]||0)+x.amt);const ks=Object.keys(by).sort((p,q)=>by[q]-by[p]);
       h+='<div class="card"><div class="card-title"><span>'+t('byCat')+'</span></div>'+donut(by,ks,tot)+(ks.length?ks.map(k=>'<div class="item"><div class="ic">'+cat(k).ic+'</div><div class="grow"><b>'+nm(cat(k))+'</b><div class="prog"><i style="width:'+Math.round(by[k]/tot*100)+'%;background:var(--md-primary)"></i></div></div><span class="e">'+fmt(by[k])+'</span></div>').join(''):'<div class="empty">'+t('none')+'</div>')+'</div>';
@@ -1231,7 +1132,7 @@ function go(x,keepScroll,focusId){
   if(keepScroll)window.scrollTo(0,sy);else window.scrollTo(0,0);
   if(focusId&&$(focusId)){const el=$(focusId);el.focus();if(selPos!=null)try{el.setSelectionRange(selPos,selPos)}catch(e){}}
 }
-function about(){$('M').innerHTML='<div class="sheet"><div class="sheet-handle"></div><h3>'+t('about')+'</h3><p style="line-height:1.8">'+t('aboutTxt')+'</p><h3>'+t('dev')+'</h3><p style="line-height:1.8">'+t('devTxt')+'</p><p style="color:var(--mut);font-size:13px">'+t('ver')+' 2.2 (Material Design 3)<br>'+t('rights')+'</p><div class="row"><button class="ghost" onclick="closeM()">'+t('cancel')+'</button></div></div>';$('M').className='show'}
+function about(){$('M').innerHTML='<div class="sheet"><div class="sheet-handle"></div><h3>'+t('about')+'</h3><p style="line-height:1.8">'+t('aboutTxt')+'</p><h3>'+t('dev')+'</h3><p style="line-height:1.8">'+t('devTxt')+'</p><p style="color:var(--mut);font-size:13px">'+t('ver')+' 3.0 (Material Design 3)<br>'+t('rights')+'</p><div class="row"><button class="ghost" onclick="closeM()">'+t('cancel')+'</button></div></div>';$('M').className='show'}
 async function share(){const d={title:S.lang=='ar'?'قرشين':'Qirshain',text:S.lang=='ar'?'جرّب تطبيق قرشين لإدارة المصروف':'Try Qirshain expense tracker',url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);toast(t('copied'))}}catch(e){}}
 let buf='';function lockUI(){$('L').className='show';$('L').innerHTML=ico('lock','lg-ic')+'<div>'+t('enter')+'</div><div class="dots">'+[0,1,2,3].map(i=>'<i class="'+(i<buf.length?'f':'')+'"></i>').join('')+'</div><div class="pad">'+[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>'<button '+(k===''?'style="visibility:hidden"':'')+' onclick="key(\''+k+'\')">'+k+'</button>').join('')+'</div>'}
 function key(k){if(k=='⌫')buf=buf.slice(0,-1);else if(buf.length<4)buf+=k;if(buf.length==4){if(buf==S.pin){buf='';$('L').className='';return}buf='';toast(t('wrong'))}lockUI()}
