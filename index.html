@@ -346,6 +346,11 @@ label { display: block; font-size: 12px; font-weight: 700; color: var(--md-on-su
 .bars i { display: block; background: var(--md-primary); border-radius: 8px 8px 3px 3px; min-height: 4px; margin-bottom: 4px; transition: height .25s ease; }
 .prog { height: 8px; background: var(--md-surface-container-highest); border-radius: 8px; overflow: hidden; margin-top: 6px; }
 .prog i { display: block; height: 100%; background: var(--md-success); border-radius: 8px; transition: width .3s ease; }
+@keyframes progFlow { 0% { background-position: 0 0; } 100% { background-position: 28px 0; } }
+.prog-anim i { background-image: linear-gradient(45deg, rgba(255,255,255,.22) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.22) 50%, rgba(255,255,255,.22) 75%, transparent 75%, transparent); background-size: 28px 28px; animation: progFlow 1.4s linear infinite; }
+.cc-blk { background: var(--md-surface-container-low); border-radius: 14px; padding: 11px 12px; margin: 9px 0; border: 1px solid rgba(128,128,128,.08); }
+.cc-pct { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cc-note { margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: var(--md-surface-container); color: var(--mut); font-size: 12px; display: flex; align-items: center; gap: 6px; }
 
 /* M3 Segmented Buttons & Filter Chips */
 .seg { display: flex; border: 1px solid var(--md-outline); border-radius: 20px; padding: 2px; margin-bottom: 12px; background: var(--md-surface-container-lowest); }
@@ -846,7 +851,27 @@ function ccStat(a){const X=S.xfers||[],tx=S.tx.filter(x=>x.acc==a.id),P=tx.filte
 function ccPay(id){tf={type:'xf',date:today(),cat:'',acc:spendAcc(),to:id,note:t('ccPay'),amt:Math.round(ccStat(accO(id)).pd*100)/100||'',_x:null};txSheet()}
 function ccDraw(id){tf={type:'xf',date:today(),cat:'',acc:id,to:spendAcc(),note:t('ccDraw'),amt:'',_x:null};txSheet()}
 function ccForm(id){const c=(S.cc||{})[id]||{};form(t('k_credit'),[{k:'due',l:t('day'),t:'number',v:c.due||''},{k:'limit',l:t('ccLimit'),t:'number',v:c.limit||''},{k:'start',l:t('ccStart'),t:'number',v:c.start||''},{k:'step',l:t('ccStep'),t:'number',v:c.step||''}],v=>{S.cc=S.cc||{};S.cc[id]={due:+v.due||0,limit:+v.limit||0,start:+v.start||0,step:+v.step||0,from:(c.start==+v.start&&c.from)?c.from:ym()}})}
-function ccCard(id){return S.accs.filter(a=>a.kind=='credit'&&(!id||a.id==id)).map(a=>{const q=ccStat(a),p=q.tg?q.cashM/q.tg:(q.cashM?1:0),R=(l,v,c)=>'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:7px 0;font-size:14px"><span style="flex:1;min-width:0;color:var(--mut)">'+l+'</span><b class="'+(c||'')+'" style="white-space:nowrap">'+v+'</b></div>';return '<div class="card"><div class="card-title"><span>'+ico('credit_card','sm-ic')+' '+nm(a)+'</span><button class="sm" onclick="ccForm(\''+a.id+'\')">'+t('edit')+'</button></div>'+(q.cfg.limit?R(t('ccUsed'),fmt(q.owed)+' / '+fmt(q.cfg.limit),q.owed>q.cfg.limit?'e':'')+'<div class="prog"><i style="width:'+Math.min(100,q.owed/q.cfg.limit*100)+'%;background:var(--md-primary)"></i></div>':'')+R(t('ccPur2'),fmt(q.pd),'e')+R(t('ccDrawn2'),fmt(q.cashM))+R(t('ccLeft2')+(q.tg?' ('+t('ccCapNow')+' '+fmt(q.tg)+')':''),fmt(Math.max(0,q.tg-q.cashM)),q.tg&&q.cashM>=q.tg?'e':'i')+'<div class="prog"><i style="width:'+Math.min(100,p*100)+'%;background:'+(p>=1?'var(--md-error)':p>=0.8?'var(--acc)':'var(--md-success)')+'"></i></div>'+R(t('ccNext'),fmt(q.nx))+'<small style="color:var(--mut);display:block;line-height:1.7;margin-top:6px">'+t('ccCashOwed')+': '+fmt(q.cd)+(q.cfg.limit?' • '+t('ccAvail')+': '+fmt(Math.max(0,q.cfg.limit-q.owed)):'')+(q.cfg.due?' • '+t('due')+' '+q.cfg.due:'')+'</small><div class="row"><button class="btn" onclick="ccPay(\''+a.id+'\')">'+t('ccPay')+'</button><button class="ghost" onclick="ccDraw(\''+a.id+'\')">'+t('ccDraw')+'</button></div></div>'}).join('')}
+function ccCard(id){return S.accs.filter(a=>a.kind=='credit'&&(!id||a.id==id)).map(a=>{
+  const q=ccStat(a),lim=q.cfg.limit||0,avail=Math.max(0,lim-q.owed);
+  const usedPct=lim?Math.min(100,Math.round(q.owed/lim*100)):0;
+  const cap=q.tg||lim||0;
+  const drawnPct=cap?Math.min(100,Math.round(q.cashM/cap*100)):(q.cashM>0?100:0);
+  const drawnFull=q.cashM>0&&(cap?q.cashM>=cap:true);
+  const drawnCol=q.cashM<=0?'var(--md-success)':drawnFull?'var(--md-error)':drawnPct>=80?'var(--acc)':'var(--md-primary)';
+  const drawnBg=q.cashM<=0?'rgba(16,185,129,.14)':drawnFull?'rgba(239,68,68,.15)':'rgba(99,102,241,.14)';
+  const unpaidBase=lim||q.owed||q.cd||1;
+  const unpaidPct=q.cd>0?Math.min(100,Math.round(q.cd/unpaidBase*100)):0;
+  const unpaidCol=q.cd<=0?'var(--md-success)':unpaidPct>=80?'var(--md-error)':'var(--acc)';
+  const unpaidBg=q.cd<=0?'rgba(16,185,129,.14)':unpaidPct>=80?'rgba(239,68,68,.15)':'rgba(245,158,11,.15)';
+  return '<div class="card">'
+    +'<div class="card-title"><span>'+ico('credit_card','sm-ic')+' '+nm(a)+'</span><button class="sm" onclick="ccForm(\''+a.id+'\')">'+t('edit')+'</button></div>'
+    +(lim?'<div class="cc-blk"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px"><span style="color:var(--mut)">'+t('ccUsed')+'</span><div style="display:flex;align-items:center;gap:6px"><b class="'+(q.owed>lim?'e':'')+'">'+fmt(q.owed)+' / '+fmt(lim)+'</b><span class="cc-pct" style="background:rgba(99,102,241,.14);color:var(--md-primary)">'+usedPct+'%</span></div></div><div class="prog"><i style="width:'+usedPct+'%;background:'+(q.owed>lim?'var(--md-error)':'var(--md-primary)')+'"></i></div></div>':'')
+    +'<div class="cc-blk"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px"><span style="color:var(--mut)">'+t('ccDrawn2')+'</span><div style="display:flex;align-items:center;gap:6px"><b class="'+(drawnFull?'e':q.cashM<=0?'i':'')+'">'+fmt(q.cashM)+'</b><span class="cc-pct" style="background:'+drawnBg+';color:'+drawnCol+'">'+drawnPct+'%</span></div></div><div class="prog"><i style="width:'+(q.cashM<=0?100:drawnPct)+'%;background:'+drawnCol+';opacity:'+(q.cashM<=0?'.25':'1')+'"></i></div></div>'
+    +'<div class="cc-blk"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px"><span style="color:var(--mut)">'+t('ccCashOwed')+'</span><div style="display:flex;align-items:center;gap:6px"><b class="'+(q.cd>0?'e':'i')+'">'+fmt(q.cd)+'</b><span class="cc-pct" style="background:'+unpaidBg+';color:'+unpaidCol+'">'+unpaidPct+'%</span></div></div><div class="prog '+(q.cd>0?'prog-anim':'')+'"><i style="width:'+(q.cd>0?Math.max(6,unpaidPct):0)+'%;background:'+unpaidCol+'"></i></div>'+(lim?'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px"><span style="color:var(--mut)">'+t('ccAvail')+'</span><b class="i">'+fmt(avail)+'</b></div>':'')+'</div>'
+    +'<div class="row" style="margin-top:10px"><button class="btn" onclick="ccPay(\''+a.id+'\')">'+t('ccPay')+'</button><button class="ghost" onclick="ccDraw(\''+a.id+'\')">'+t('ccDraw')+'</button></div>'
+    +(q.cfg.due?'<div class="cc-note">'+ico('calendar_month','sm-ic')+'<span>'+t('due')+' <b>'+q.cfg.due+'</b></span></div>':'')
+    +'</div>';
+}).join('')}
 const dDays=r=>r.due?Math.round((new Date(r.due)-t0())/864e5):null;
 function debtDueList(){const o=[];S.people.forEach(p=>p.recs.forEach(r=>{const d=dDays(r);if(d!==null&&rr(r)>0)o.push([p,r,d])}));return o.sort((a,b)=>a[2]-b[2])}
 const dTxt=d=>d<0?t('overdue')+' '+(-d)+' '+t('dayWord'):d==0?t('dueToday'):t('dueIn')+' '+d+' '+t('dayWord');
